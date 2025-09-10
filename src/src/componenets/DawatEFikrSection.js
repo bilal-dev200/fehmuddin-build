@@ -1,0 +1,135 @@
+"use client";
+import React, { useState, useRef } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
+import "swiper/css";
+
+const DawatEFikrSwiper = () => {
+  const swiperRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+
+  const cards = [
+    {
+      url: "/Rectangle 691.png",
+      title: "مفتی محمد توحید",
+      desc: "خود احتسابی کا موقع   اور خواتین کی ترقی پر مؤثر انداز میں روشنی۔",
+    },
+    {
+      url: "/Rectangle 690.png",
+      title: "حجاب سید",
+      desc: "خواتین کے حقوق دینی شعور کو اجاگر کرنے والی تحریریں۔"    },
+    {
+      url: "/Rectangle 676.png",
+      title: "مفتی محمد رشید",
+      desc: "مسائل پوچھیے اور سیکھیے اور نوجوانوں کے لیے رہنمائی سے بھرپور تحریریں۔"
+    },
+    {
+      url: "/Rectangle 679.png",
+      title: "حکیم شمیم احمد  ",
+      desc: "  خوش رہنے کا فن کی افادیت پر علمی انداز سے روشنی۔ ",
+    },
+   {
+      url: "/Rectangle 691.png",
+      title: "مفتی محمد توحید",
+      desc: "خود احتسابی کا موقع   اور خواتین کی ترقی پر مؤثر انداز میں روشنی۔",
+    },
+    {
+      url: "/Rectangle 690.png",
+      title: "حجاب سید",
+      desc: "خواتین کے حقوق دینی شعور کو اجاگر کرنے والی تحریریں۔"    },
+    {
+      url: "/Rectangle 676.png",
+      title: "مفتی محمد رشید",
+      desc: "مسائل پوچھیے اور سیکھیے اور نوجوانوں کے لیے رہنمائی سے بھرپور تحریریں۔"
+    },
+    {
+      url: "/Rectangle 679.png",
+      title: "حکیم شمیم احمد  ",
+      desc: "  خوش رہنے کا فن کی افادیت پر علمی انداز سے روشنی۔ ",
+    },
+   
+ 
+
+
+
+  ];
+
+  return (
+    <div className="bg-white py-30 px-4 md:px-12 font-urdu">
+      {/* Title and Arrows */}
+      <div className="flex items-center justify-between mb-4">
+        <div className="w-full flex justify-center relative">
+          <div className="bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white text-lg md:text-xl font-bold px-6 py-2 rounded-full">
+            دعوتِ فکر
+          </div>
+
+          {/* Custom Arrows */}
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 flex gap-1">
+            {/* Left = Next */}
+            <button
+              onClick={() => swiperRef.current?.slideNext()}
+              className="border border-[#72253e] text-[#72253e] hover:bg-[#7a2f5a] hover:text-white w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center"
+            >
+              <FaArrowLeft size={12} />
+            </button>
+
+            {/* Right = Prev */}
+            <button
+              onClick={() => swiperRef.current?.slidePrev()}
+              className="border border-[#72253e] text-[#72253e] hover:bg-[#7a2f5a] hover:text-white w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center"
+            >
+              <FaArrowRight size={12} />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Progress Bar */}
+      <div className="w-full h-[5px] bg-gray-300 rounded-md overflow-hidden mt-15 mb-4">
+        <div
+          className="h-full bg-[#72253e] transition-all duration-300"
+          style={{ width: `${progress}%` }}
+        ></div>
+      </div>
+
+      {/* Swiper */}
+      <Swiper
+        spaceBetween={20}
+        slidesPerView={1.5}
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+        }}
+        onSlideChange={(swiper) => {
+          const totalSlides = swiper.slides.length - swiper.params.slidesPerView;
+          const current = swiper.activeIndex;
+          const percent = (current / totalSlides) * 100;
+          setProgress(Math.min(percent, 100));
+        }}
+        breakpoints={{
+          640: { slidesPerView: 2.3 },
+          768: { slidesPerView: 3.2 },
+          1024: { slidesPerView: 4.2 },
+        }}
+        className="w-full"
+      >
+        {cards.map((card, index) => (
+          <SwiperSlide key={index}>
+            <div className="bg-white rounded-xl mt-10 mb-20 shadow hover:shadow-md transition duration-300">
+              <img
+                src={card.url}
+                alt={card.title}
+                className="w-full h-70 object-cover rounded-t-xl"
+              />
+              <div className="p-3 text-right text-[12px] text-black">
+                <h4 className="font-bold mb-1">{card.title}</h4>
+                <p className="text-[12px]">{card.desc}</p>
+              </div>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </div>
+  );
+};
+
+export default DawatEFikrSwiper;
