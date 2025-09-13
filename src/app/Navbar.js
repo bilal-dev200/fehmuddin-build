@@ -2,21 +2,39 @@
 
 import { FaHome } from "react-icons/fa";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { categoriesApi } from "@/lib/api/category";
 
 // Navbar Component
 const Navbar = () => {
-  const navItems = [
-    { name: "ای میگزین", href: "/emagazine" },
-    { name: "اخبارِ اسلام", href: "/news" },
-    { name: "بزم ادب", href: "/bazaad-adab" },
-    { name: "باغچہ اطفال", href: "/children-garden" },
-    { name: "خواتین", href: "/women" },
-    { name: "جوانان ملت", href: "/youth" },
-    { name: "مضامین", href: "/articles" },
-    { name: "اصلاحی سلسلہ", href: "/DawatEFikr" },
-    { name: "فہم و فکر", href: "/country" },
-    { name: "ہوم پیج", href: "/" }
-  ];
+    const [navItems, setNavItems] = useState([]);
+ useEffect(() => {
+    categoriesApi
+      .getCategories() 
+      .then((res) => {
+        
+        if (res?.data) {
+          const formatted = res.data.map((cat) => ({
+            name: cat.name,
+            href: `/${cat.slug}`, 
+          }));
+          setNavItems(formatted);
+        }
+      });
+  }, []);
+
+  // const navItems = [
+  //   { name: "ای میگزین", href: "/emagazine" },
+  //   { name: "اخبارِ اسلام", href: "/news" },
+  //   { name: "بزم ادب", href: "/bazaad-adab" },
+  //   { name: "باغچہ اطفال", href: "/children-garden" },
+  //   { name: "خواتین", href: "/women" },
+  //   { name: "جوانان ملت", href: "/youth" },
+  //   { name: "مضامین", href: "/articles" },
+  //   { name: "اصلاحی سلسلہ", href: "/DawatEFikr" },
+  //   { name: "فہم و فکر", href: "/country" },
+  //   { name: "ہوم پیج", href: "/" }
+  // ];
 
   return (
     <div className="bg-[#72253e] text-white px-2 md:px-4 py-3 flex flex-col md:flex-row justify-between items-center rtl text-[18px] gap-3">
