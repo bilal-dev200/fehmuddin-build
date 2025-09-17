@@ -1,7 +1,7 @@
 
 
 
-export default function Hijab() {
+export default function Hijab({ books = [], title }) {
   const posts = [
     {
       img: "/Rectangle 650.png",
@@ -75,19 +75,19 @@ title:"دعا کی تعبیر",
       {/* Section Header */}
      <div className="flex justify-end mr-10 sm:-mr-10 md:mr-25 lg:-mr-3">
         <h2 className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] text-white px-18 py-3 rounded-l-full text-2xl font-bold inline-block whitespace-nowrap">
-          حجاب و حیا         </h2>
+{title}               </h2>
       </div>
 
       {/* Cards */}
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 -ml-2 gap-10">
-        {posts.map((post, i) => (
+        {books.map((post, i) => (
        <div
                   key={i}
-                  className="bg-white rounded-xl mt-4 mb-6 shadow w-[250px] transition duration-200 flex items-center justify-between px-3 py-2 "
+                  className="bg-white rounded-xl mt-4 w-full mb-6 shadow md:w-[250px] transition duration-200 flex items-center justify-between px-3 py-2 "
                 >
                   {/* Text on Left */}
                   <div className="text-right pr-2 flex-1">
-                    <h4 className="font-bold text-[13px] mb-1">{post.title}</h4>
+                    <h4 className="font-bold text-[13px] mb-1">{post.name}</h4>
                     <p className="text-[12px] ">{post.desc}</p>
                   </div>
 

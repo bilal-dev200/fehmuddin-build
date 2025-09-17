@@ -4,59 +4,62 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import "swiper/css";
 
-const DawatEFikrSwiper = () => {
+const DawatEFikrSwiper = ({ sub }) => {
   const swiperRef = useRef(null);
   const [progress, setProgress] = useState(0);
+  const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-  const cards = [
-    {
-      url: "/Rectangle 691.png",
-      title: "مفتی محمد توحید",
-      desc: "خود احتسابی کا موقع   اور خواتین کی ترقی پر مؤثر انداز میں روشنی۔",
-    },
-    {
-      url: "/Rectangle 690.png",
-      title: "حجاب سید",
-      desc: "خواتین کے حقوق دینی شعور کو اجاگر کرنے والی تحریریں۔"    },
-    {
-      url: "/Rectangle 676.png",
-      title: "مفتی محمد رشید",
-      desc: "مسائل پوچھیے اور سیکھیے اور نوجوانوں کے لیے رہنمائی سے بھرپور تحریریں۔"
-    },
-    {
-      url: "/Rectangle 679.png",
-      title: "حکیم شمیم احمد  ",
-      desc: "  خوش رہنے کا فن کی افادیت پر علمی انداز سے روشنی۔ ",
-    },
-   {
-      url: "/Rectangle 691.png",
-      title: "مفتی محمد توحید",
-      desc: "خود احتسابی کا موقع   اور خواتین کی ترقی پر مؤثر انداز میں روشنی۔",
-    },
-    {
-      url: "/Rectangle 690.png",
-      title: "حجاب سید",
-      desc: "خواتین کے حقوق دینی شعور کو اجاگر کرنے والی تحریریں۔"    },
-    {
-      url: "/Rectangle 676.png",
-      title: "مفتی محمد رشید",
-      desc: "مسائل پوچھیے اور سیکھیے اور نوجوانوں کے لیے رہنمائی سے بھرپور تحریریں۔"
-    },
-    {
-      url: "/Rectangle 679.png",
-      title: "حکیم شمیم احمد  ",
-      desc: "  خوش رہنے کا فن کی افادیت پر علمی انداز سے روشنی۔ ",
-    },
-  ];
+  // const cards = [
+  //   {
+  //     url: "/Rectangle 691.png",
+  //     title: "مفتی محمد توحید",
+  //     desc: "خود احتسابی کا موقع   اور خواتین کی ترقی پر مؤثر انداز میں روشنی۔",
+  //   },
+  //   {
+  //     url: "/Rectangle 690.png",
+  //     title: "حجاب سید",
+  //     desc: "خواتین کے حقوق دینی شعور کو اجاگر کرنے والی تحریریں۔"
+  //   },
+  //   {
+  //     url: "/Rectangle 676.png",
+  //     title: "مفتی محمد رشید",
+  //     desc: "مسائل پوچھیے اور سیکھیے اور نوجوانوں کے لیے رہنمائی سے بھرپور تحریریں۔"
+  //   },
+  //   {
+  //     url: "/Rectangle 679.png",
+  //     title: "حکیم شمیم احمد  ",
+  //     desc: "  خوش رہنے کا فن کی افادیت پر علمی انداز سے روشنی۔ ",
+  //   },
+  //   {
+  //     url: "/Rectangle 691.png",
+  //     title: "مفتی محمد توحید",
+  //     desc: "خود احتسابی کا موقع   اور خواتین کی ترقی پر مؤثر انداز میں روشنی۔",
+  //   },
+  //   {
+  //     url: "/Rectangle 690.png",
+  //     title: "حجاب سید",
+  //     desc: "خواتین کے حقوق دینی شعور کو اجاگر کرنے والی تحریریں۔"
+  //   },
+  //   {
+  //     url: "/Rectangle 676.png",
+  //     title: "مفتی محمد رشید",
+  //     desc: "مسائل پوچھیے اور سیکھیے اور نوجوانوں کے لیے رہنمائی سے بھرپور تحریریں۔"
+  //   },
+  //   {
+  //     url: "/Rectangle 679.png",
+  //     title: "حکیم شمیم احمد  ",
+  //     desc: "  خوش رہنے کا فن کی افادیت پر علمی انداز سے روشنی۔ ",
+  //   },
+  // ];
+  const cards = sub?.books || [];
 
   return (
-    <div className="bg-white py-30 px-4 md:px-12 font-urdu">
+    <div className="bg-white  px-4 md:px-12 font-urdu">
       {/* Title and Arrows */}
       <div className="flex items-center justify-between mb-4">
         <div className="w-full flex justify-center relative">
           <div className="bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white text-lg md:text-xl font-bold px-6 py-2 rounded-full">
-            دعوتِ فکر
-          </div>
+            {sub.name}          </div>
 
           {/* Custom Arrows */}
           <div className="absolute right-0 top-1/2 -translate-y-1/2 flex gap-1">
@@ -109,17 +112,24 @@ const DawatEFikrSwiper = () => {
       >
         {cards.map((card, index) => (
           <SwiperSlide key={index}>
+            <a
+    href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
             <div className="bg-white rounded-xl mt-10 mb-20 shadow hover:shadow-md transition duration-300">
               <img
-                src={card.url}
-                alt={card.title}
+                src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
+                alt={card.name}
                 className="w-full h-70 object-cover rounded-t-xl"
               />
               <div className="p-3 text-right text-[12px] text-black">
-                <h4 className="font-bold mb-1">{card.title}</h4>
-                <p className="text-[12px]">{card.desc}</p>
+                <h4 className="font-bold mb-1">{card.name}</h4>
+                <p className="text-[12px]">{card.description}</p>
               </div>
             </div>
+            
+            </a>
           </SwiperSlide>
         ))}
       </Swiper>
@@ -128,3 +138,4 @@ const DawatEFikrSwiper = () => {
 };
 
 export default DawatEFikrSwiper;
+

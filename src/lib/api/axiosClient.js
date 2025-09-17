@@ -25,30 +25,30 @@ axiosClient.interceptors.response.use(
   async (error) => {
     if (error.response) {
       // Handle 401 Unauthorized
-      if (error.response.status === 401) {
-        try {
-          const res = await axios.post(
-            "http://fehmuddin-nest.bidecsol.co.uk/admin/login",
-            {
-              email: "admin@gmail.com",
-              password: "123456789",
-            }
-          );
+      // if (error.response.status === 401) {
+      //   try {
+      //     const res = await axios.post(
+      //       "http://fehmuddin-nest.bidecsol.co.uk/admin/login",
+      //       {
+      //         email: "admin@gmail.com",
+      //         password: "123456789",
+      //       }
+      //     );
 
-          if (res.data?.access_token) {
-            const newToken = res.data.access_token;
-            localStorage.setItem("token", newToken);
+      //     if (res.data?.access_token) {
+      //       const newToken = res.data.access_token;
+      //       localStorage.setItem("token", newToken);
 
-            // Retry the failed request with new token
-            error.config.headers.Authorization = `Bearer ${newToken}`;
-            return axiosClient(error.config);
-          }
-        } catch (err) {
-          console.error("Token refresh failed:", err);
-          localStorage.removeItem("token");
-          window.location.href = "/login";
-        }
-      }
+      //       // Retry the failed request with new token
+      //       error.config.headers.Authorization = `Bearer ${newToken}`;
+      //       return axiosClient(error.config);
+      //     }
+      //   } catch (err) {
+      //     console.error("Token refresh failed:", err);
+      //     localStorage.removeItem("token");
+      //     window.location.href = "/login";
+      //   }
+      // }
 
       // Convert to consistent error format
       return Promise.reject({

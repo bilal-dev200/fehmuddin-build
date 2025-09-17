@@ -1,32 +1,154 @@
-import Image from "next/image";
+// "use client";
+// import Hijab from "@/componenets/Hijab ";
+// import NewTahririn from "@/componenets/NewTahririn";
+// import KhasoosiTahriren from "@/componenets/Special";
+// import TechPark from "@/componenets/TechPark";
+// import { categoriesApi } from "@/lib/api/category";
+// import { useEffect, useState } from "react";
 
-import NewTahririn from "@/src/componenets/NewTahririn";
-import KhasoosiTahriren from "@/src/componenets/Special";
 
+// export default function Home() {
+//   const [data, setData] = useState({});
+
+//   //  useEffect(() => {
+//   //   categoriesApi.BooksFilterByTag()
+//   //     .then((res) => {
+//   //       console.log("Books Filter By Tag Response:", res.data);
+//   //     })
+//   //     .catch((err) => {
+//   //       console.error("Error fetching books:", err);
+//   //     });
+//   // }, []);
+//   useEffect(() => {
+//     categoriesApi
+//       .BooksFilterByTag()
+//       .then((res) => {
+//         console.log("Books Filter By Tag Response:", res.data);
+//         setData(res.data); // API ka response state me save
+//       })
+//       .catch((err) => {
+//         console.error("Error fetching books:", err);
+//       });
+//   }, []);
+
+//   const layoutMap = {
+//     "1": KhasoosiTahriren,
+//     "2": KhasoosiTahriren,
+//     "نئی تحریریں": NewTahririn,
+//     "4": Hijab,
+//     History: Hijab,
+//     Science: NewTahririn,
+//     Tech: TechPark,
+//     "5": KhasoosiTahriren,
+//   };
+//   return (
+//     <>
+//       <div className="container  mx-auto px-4 py-8 p-24">
+//         <div className="flex flex-col lg:flex-row gap-4">
+//           <div className="w-full lg:w-2/5">
+//             {Object.keys(data).map((key, index) => {
+//               const Component = layoutMap[key];
+//               return (
+//                 Component && (
+//                   <Component key={index}  books={data[key]}  title={key}     // 👈 key ko as title bhej diya
+// />
+//                 )
+//               );
+//             })}
+//           </div>
+
+//           <div className="w-full lg:w-3/5">
+//             {Object.keys(data).map((key, index) => {
+//               const Component = layoutMap[key];
+//               return (
+//                 Component && (
+//                   <Component key={index} 
+//           books={data[key]}   // 👈 direct array bhejna
+//                   title={key} />
+//                 )
+//               );
+//             })}
+//             {/* <NewTahririn />
+//             <Hijab/> */}
+//             {/* <TechPark /> */}
+//           </div>
+//         </div>
+//       </div>
+
+//     </>
+//   );
+// }
+
+
+"use client";
+import Hijab from "@/componenets/Hijab ";
+import NewTahririn from "@/componenets/NewTahririn";
+import KhasoosiTahriren from "@/componenets/Special";
+import TechPark from "@/componenets/TechPark";
+import { categoriesApi } from "@/lib/api/category";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [data, setData] = useState({});
+
+  useEffect(() => {
+    categoriesApi
+      .BooksFilterByTag()
+      .then((res) => {
+        console.log("Books Filter By Tag Response:", res.data);
+        setData(res.data);
+      })
+      .catch((err) => {
+        console.error("Error fetching books:", err);
+      });
+  }, []);
+
+  const componentMap = {
+    "1": KhasoosiTahriren,
+    "2": KhasoosiTahriren,
+    "5": KhasoosiTahriren,
+    "نئی تحریریں": NewTahririn,
+   "نئی تحریریں": Hijab,
+    History: Hijab,
+    Science: NewTahririn,
+    Tech: TechPark,
+  };
+
+  const layoutMap = {
+    left: ["1", "2", "5"], 
+    right: ["نئی تحریریں", "4", "History", "Science", "Tech"], // ye keys right column mai
+  };
+
   return (
-<>
-   <div className="mx-auto px-4 py-8">
-  <div className="flex flex-col lg:flex-row gap-4">
-    {/* Column 1 */}
-    <div className="w-full lg:w-2/5">
-      <KhasoosiTahriren/>
+    <div className="container mx-auto px-4 py-8 p-24">
+      <div className="flex flex-col lg:flex-row gap-4">
+        {/* Left Column */}
+        <div className="w-full lg:w-2/5">
+          {layoutMap.left.map((key, index) => {
+            const Component = componentMap[key];
+            return (
+              Component &&
+              data[key] && (
+                <Component key={index} books={data[key]} title={key} />
+              )
+            );
+          })}
+        </div>
+
+        {/* Right Column */}
+        <div className="w-full lg:w-3/5">
+          {layoutMap.right.map((key, index) => {
+            const Component = componentMap[key];
+            return (
+              Component &&
+              data[key] && (
+                <Component key={index} books={data[key]} title={key} />
+              )
+            );
+          })}
+        </div>
+      </div>
     </div>
-
-    {/* Column 2 */}
-    <div className="w-full lg:w-3/5">
-      <NewTahririn/>
-    </div>
-  </div>
-</div>
-
-
-  
-
-
-
-
-</>
   );
 }
+  

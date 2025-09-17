@@ -5,11 +5,26 @@ export const categoriesApi = {
     axiosClient.post(`/categories/list`, {
       status: 1, 
     }),
+
+  getCategoriesById: (id) => {
+    return axiosClient.get(`/categories/Findby/${id}`);
+  },
+
 Sociallinks: () => {
   return axiosClient.get(`/social-links/list`);
 },
 subcribers: (payload = { name: "Guest User", email: "test@example.com" }) => {
   return axiosClient.post(`/subscribers/create`, payload);
+},
+subCategories:()=>{
+    return axiosClient.get(`subcategories/list`)
+},
+Banner:()=>{
+    return axiosClient.get(`/gallery/list`)
+},
+BooksFilterByTag:()=>{
+return axiosClient.get(`books/filter-by-tag`)
 }
-
 };
+
+

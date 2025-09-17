@@ -1,0 +1,65 @@
+"use client";
+import { useState } from "react";
+
+export default function UrduMonthSelector() {
+  const years = [2023, 2024, 2025, 2026];
+  const [selectedYear, setSelectedYear] = useState(2025);
+  const [selectedMonth, setSelectedMonth] = useState("اگست");
+
+  const months = [
+    "جنوری",
+    "فروری",
+    "مارچ",
+    "اپریل",
+    "مئی",
+    "جون",
+    "جولائی",
+    "اگست",
+    "ستمبر",
+    "اکتوبر",
+    "نومبر",
+    "دسمبر",
+  ];
+
+  return (
+    <div className="flex flex-col gap-4 items-end w-full">
+      {/* Year Dropdown */}
+      <select
+        className="px-10 py-2 rounded-full bg-[#8E2C62] text-white font-bold"
+        value={selectedYear}
+        onChange={(e) => setSelectedYear(Number(e.target.value))}
+      >
+        {years.map((year) => (
+          <option key={year} value={year}>
+            {year}
+          </option>
+        ))}
+      </select>
+
+      {/* Months Buttons */}
+      <div
+        dir="rtl"
+        className="
+          grid 
+          grid-cols-3 sm:grid-cols-4 md:grid-cols-6 
+          gap-3 justify-items-center w-full
+        "
+      >
+        {months.map((month) => (
+          <button
+            key={month}
+            onClick={() => setSelectedMonth(month)}
+            className={`px-6 py-3 md:px-18 md:py-3 rounded-[20px] font-bold w-full sm:w-auto
+              ${
+                selectedMonth === month
+                  ? "bg-[#8E2C62] text-white text-[24px]"
+                  : "bg-[#CDCDCD] text-white text-[24px]"
+              }`}
+          >
+            {month}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

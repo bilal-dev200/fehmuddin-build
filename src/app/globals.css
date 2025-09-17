@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
-@font-face {
+/* @font-face {
   font-family: 'Alvi Nastaleeq';
   src: url('/fonts/allfonts.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
-}
+} */
 
+@font-face {
+  font-family: "Alvi Nastaleeq";
+  src: url("/fonts/AlviNastaleeq-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
 /* Root colors */
 :root {
   --background: #ffffff;

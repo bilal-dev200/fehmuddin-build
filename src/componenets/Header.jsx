@@ -66,11 +66,11 @@ export default function Header() {
           <p className="text-[20px] mt-2 mb-1">
             زیر سرپرستی: حضرت مولانا عبد الرحمن حفظہ اللہ
           </p>
-          
-  <p className="text-[16px] flex items-center justify-end gap-2" dir="rtl">
-    <FaRegCalendarAlt className="text-white text-[16px]" />
-    {gregorianDate}
-  </p>
+
+          <p className="text-[16px] flex items-center justify-end gap-2" dir="rtl">
+            <FaRegCalendarAlt className="text-white text-[16px]" />
+            {gregorianDate}
+          </p>
         </div>
 
         <div className="text-center md:text-right">
