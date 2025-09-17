@@ -24,7 +24,16 @@ Banner:()=>{
 },
 BooksFilterByTag:()=>{
 return axiosClient.get(`books/filter-by-tag`)
-}
+},
+// yearWise:()=>{
+//     return axiosClient.get(`/books/filter`)
+// }
+ yearWise: (year, month) => {
+    if (year && month) {
+      return axiosClient.get(`/books/filter?year=${year}&month=${month}`);
+    }
+    return axiosClient.get(`/books/filter`); // default
+  },
 };
 
 

@@ -79,7 +79,6 @@
 //   );
 // }
 
-
 "use client";
 import Hijab from "@/componenets/Hijab ";
 import NewTahririn from "@/componenets/NewTahririn";
@@ -104,19 +103,26 @@ export default function Home() {
   }, []);
 
   const componentMap = {
-    "1": KhasoosiTahriren,
-    "2": KhasoosiTahriren,
-    "5": KhasoosiTahriren,
+    "خصوصی تحریریں": KhasoosiTahriren,
+    "گلشن تبسم": KhasoosiTahriren,
+    "بزم ادب": KhasoosiTahriren,
+    "جام صحت": KhasoosiTahriren,
+    "چمکتے تارے": KhasoosiTahriren,
+   "سیر و تفریح": KhasoosiTahriren,
+   "فن پارے": KhasoosiTahriren,
+
+
     "نئی تحریریں": NewTahririn,
-   "نئی تحریریں": Hijab,
+    "حجاب و حیا": Hijab,
+    "نئی سوچ نیا سفر": NewTahririn,
     History: Hijab,
     Science: NewTahririn,
     Tech: TechPark,
   };
 
   const layoutMap = {
-    left: ["1", "2", "5"], 
-    right: ["نئی تحریریں", "4", "History", "Science", "Tech"], // ye keys right column mai
+    left: ["خصوصی تحریریں", "گلشن تبسم", "بزم ادب","جام صحت","چمکتے تارے","سیر و تفریح","فن پارے"],
+    right: ["نئی تحریریں", "حجاب و حیا", "نئی سوچ نیا سفر", "4", "History", "Science", "Tech"], // ye keys right column mai
   };
 
   return (
@@ -151,4 +157,3 @@ export default function Home() {
     </div>
   );
 }
-  

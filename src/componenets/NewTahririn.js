@@ -59,7 +59,7 @@ export default function NewTahririn({ books = [], title }) {
       </div>
 
       {/* Cards */}
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 md:-ml-20 gap-10">
+      <div dir="rtl" className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 md:-ml-20 gap-10">
         {books.map((post, i) => (
           <div key={i} className=" flex flex-col items-center text-right">
             <div className="md:w-[200px] w-full  h-[250px] rounded-xl shadow  flex flex-col">

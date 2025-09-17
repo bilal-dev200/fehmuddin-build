@@ -36,9 +36,12 @@ const DawatEFikr = ({ params }) => {
        {subCategories.length > 0 ? (
         subCategories.map((sub, index) =>
           index % 2 === 0 ? (
-            <CountrySection key={index} sub={sub} />
+             <DawatEFikrSwiper key={index} sub={sub} />
+            // <CountrySection key={index} sub={sub} />
           ) : (
-            <DawatEFikrSwiper key={index} sub={sub} />
+            // <DawatEFikrSwiper key={index} sub={sub} />
+                        <CountrySection key={index} sub={sub} />
+
           )
         )
       ) : (

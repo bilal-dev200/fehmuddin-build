@@ -98,7 +98,7 @@ const CountrySection = ({ sub }) => {
   }
 
   return (
-    <div  dir="rtl" className="bg-white px-4 md:px-12 font-urdu" id="Country">
+    <div dir="rtl" className="bg-white px-4 md:px-12 font-urdu" id="Country">
       {/* Title and Arrows */}
       <div className="flex items-center justify-between mb-4">
         <div className="w-full flex justify-center relative">
@@ -106,7 +106,7 @@ const CountrySection = ({ sub }) => {
             {sub?.name}
           </div>
 
-          <div  dir="ltr" className="absolute right-0 top-1/2 -translate-y-1/2 flex gap-1">
+          <div dir="ltr" className="absolute right-0 top-1/2 -translate-y-1/2 flex gap-1">
             {/* Left = Next */}
             <button
               onClick={() => swiperRef.current?.slideNext()}
@@ -154,12 +154,12 @@ const CountrySection = ({ sub }) => {
         }}
         className="w-full"
       >
-     {groupedCards.map((group, index) => (
+        {groupedCards.map((group, index) => (
           <SwiperSlide key={index}>
             <div dir="rtl" className="grid grid-cols-2 gap-4">
               {group.map((card, i) => (
                 // <div
-                
+
                 //   key={i}
                 //   className="bg-white rounded-xl mt-4 mb-6 shadow hover:shadow-md transition duration-200 flex items-center justify-between px-3 py-2"
                 // >
@@ -177,25 +177,25 @@ const CountrySection = ({ sub }) => {
                 //     />
                 //   </div>
                 // </div>
-  <div
-  key={i}
-  className="bg-white rounded-xl mt-4 mb-6 shadow hover:shadow-md transition duration-200 flex items-center px-3 py-2 gap-3"
->
-  {/* Image left side */}
-  <div className="w-[80px] h-[80px] flex-shrink-0">
-    <img
-      src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
-      alt={card.name}
-      className="w-full h-full object-cover rounded-md"
-    />
-  </div>
+                <div
+                  key={i}
+                  className="bg-white rounded-xl mt-4 mb-6 shadow hover:shadow-md transition duration-200 flex items-center px-3 py-2 gap-3"
+                >
+                  {/* Image left side */}
+                  <div className="w-[80px] h-[80px] flex-shrink-0">
+                    <img
+                      src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
+                      alt={card.name}
+                      className="w-full h-full object-cover rounded-md"
+                    />
+                  </div>
 
-  {/* Content right side with rtl */}
-  <div dir="rtl" className="text-right flex-1">
-    <h4 className="font-bold text-[16px] mb-1">{card.name}</h4>
-    <p className="text-[16px]">{card.description}</p>
-  </div>
-</div>
+                  {/* Content right side with rtl */}
+                  <div dir="rtl" className="text-right flex-1">
+                    <h4 className="font-bold text-[16px] mb-1">{card.name}</h4>
+                    <p className="text-[16px]">{card.description}</p>
+                  </div>
+                </div>
 
 
               ))}

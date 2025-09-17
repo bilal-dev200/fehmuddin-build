@@ -1,113 +1,192 @@
-import Gulshan from "@/componenets/Gulshan ";
-import Literature from "@/componenets/Literature ";
-import Health from "@/componenets/Health ";
+// import Gulshan from "@/componenets/Gulshan ";
+// import Literature from "@/componenets/Literature ";
+// import Health from "@/componenets/Health ";
 
-import Ghomane from "@/componenets/Ghomane ";
-import Fanpare from "@/componenets/Fanpare";
-import Chamakte from "@/componenets/Chamakte ";
+// import Ghomane from "@/componenets/Ghomane ";
+// import Fanpare from "@/componenets/Fanpare";
+// import Chamakte from "@/componenets/Chamakte ";
 
+
+// export default function KhasoosiTahriren({ books = [], title }) {
+//   const posts = [
+//     {
+//       date: "25-6-24",
+//       img: "/Rectangle 651.png",
+//       title: "بلا عنوان",
+//       desc: "تعلیم سے متعلق خواتین میں بیداری اور ترقی کی راہیں۔تعلیم سے متعلق خواتین میں بیداری اور ترقی کی راہیں۔"
+
+//     },
+//     {
+//       date: "25-6-24",
+//       img: "/Rectangle 654.png",
+//       title: "یقین کامل",
+//       desc: "ڈیجیٹل دنیا میں خواتین کو درپیش چیلنجز اور ان سے نمٹنے کے طریقے۔"
+//     },
+//     {
+//       date: "25-6-24",
+//       img: "/Rectangle 650.png",
+//       title: "دعا کی تعبیر",
+//       desc: "علم اور ازدواجی زندگی میں توازن پر رہنمائی۔ تعلیم سے متعلق خواتین میں بیداری اور ترقی کی راہیں۔"
+//     },
+//     {
+//       date: "25-6-24",
+//       img: "/Rectangle 653.png",
+//       title: "فشار خون",
+//       desc: "قرآن و سنت کی روشنی میں خواتین کے بنیادی حقوق۔تعلیم سے متعلق خواتین میں بیداری اور ترقی کی راہیں۔"
+//     },
+//     {
+//       date: "25-6-24",
+//       img: "/Rectangle 366.png",
+//       title: "فشار خون",
+//       desc: "قرآن و سنت کی روشنی میں خواتین کے بنیادی حقوق۔تعلیم سے متعلق خواتین میں بیداری اور ترقی کی راہیں۔"
+//     },
+
+
+
+
+
+//   ];
+
+//   return (
+
+//     <div className="mt-10">
+//       <div className="bg-gray-100 w-95 pl-5 p-15 h-auto rounded-xl ">
+//         {/* Section Header */}
+//         <h2 className="text-center text-2xl font-bold text-[#5D1F42] mb-6">
+//           {title}        </h2>
+
+//         <div className="space-y-6 w-85">
+//           {books.map((post, i) => (
+//             <div key={i} className="flex bg-white rounded-lg shadow p-3 items-start gap-4">
+
+//               {/* Text Content */}
+//               <div className="flex-1 text-right">
+//                 {/* Date & Title Row */}
+//                 <div className="flex justify-between items-center mb-1">
+//                   {/* Date Badge (right side now) */}
+//                   <div className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] text-white px-3 py-1 rounded-[20px] h-[28px] text-xs font-semibold">
+//                     {post.created_at}
+//                   </div>
+
+//                   {/* Title (now on left side) */}
+//                   <h3 className="font-bold text-gray-800  text-[15px]">{post.name}</h3>
+//                 </div>
+
+//                 {/* Description */}
+//                 <p className="text-gray-600 mt-2 text-sm">{post.description}</p>
+//               </div>
+
+//               {/* Image */}
+//               <img
+// src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}                alt={post.title}
+//                 className="w-24 h-20 rounded-lg object-cover"
+//               />
+//             </div>
+//           ))}
+//         </div>
+//       </div>
+//       {/* <div className="mt-35 ">
+//         <Gulshan />
+//       </div>
+//       <div className="mt-30 ">
+//         <Literature />
+
+//       </div>
+//       <div className="mt-30 ">
+//         <Health />
+
+//       </div>
+//       <div className="mt-30 ">
+//         <Chamakte />
+//       </div>
+//       <div className="mt-30 ">
+//         <Ghomane />
+//       </div>
+//       <div className="mt-30 ">
+//         <Fanpare />
+//       </div> */}
+//     </div>
+
+
+//   );
+// }
+
+"use client";
+import { useState } from "react";
+// import Gulshan from "@/componenets/Gulshan";
+// import Literature from "@/componenets/Literature";
+// import Health from "@/componenets/Health";
+// import Ghomane from "@/componenets/Ghomane";
+// import Fanpare from "@/componenets/Fanpare";
+// import Chamakte from "@/componenets/Chamakte";
 
 export default function KhasoosiTahriren({ books = [], title }) {
-  const posts = [
-    {
-      date: "25-6-24",
-      img: "/Rectangle 651.png",
-      title: "بلا عنوان",
-      desc: "تعلیم سے متعلق خواتین میں بیداری اور ترقی کی راہیں۔تعلیم سے متعلق خواتین میں بیداری اور ترقی کی راہیں۔"
+  // default sirf 2 books show hongi
+  const [visibleCount, setVisibleCount] = useState(2);
 
-    },
-    {
-      date: "25-6-24",
-      img: "/Rectangle 654.png",
-      title: "یقین کامل",
-      desc: "ڈیجیٹل دنیا میں خواتین کو درپیش چیلنجز اور ان سے نمٹنے کے طریقے۔"
-    },
-    {
-      date: "25-6-24",
-      img: "/Rectangle 650.png",
-      title: "دعا کی تعبیر",
-      desc: "علم اور ازدواجی زندگی میں توازن پر رہنمائی۔ تعلیم سے متعلق خواتین میں بیداری اور ترقی کی راہیں۔"
-    },
-    {
-      date: "25-6-24",
-      img: "/Rectangle 653.png",
-      title: "فشار خون",
-      desc: "قرآن و سنت کی روشنی میں خواتین کے بنیادی حقوق۔تعلیم سے متعلق خواتین میں بیداری اور ترقی کی راہیں۔"
-    },
-    {
-      date: "25-6-24",
-      img: "/Rectangle 366.png",
-      title: "فشار خون",
-      desc: "قرآن و سنت کی روشنی میں خواتین کے بنیادی حقوق۔تعلیم سے متعلق خواتین میں بیداری اور ترقی کی راہیں۔"
-    },
-
-
-
-
-
-  ];
+  // click par sari books show kar dena
+  const handleSeeMore = () => {
+    setVisibleCount(books.length);
+  };
 
   return (
-
     <div className="">
-      <div className="bg-gray-100 w-95 pl-5 p-15 h-[760px] rounded-xl ">
+<div
+  className={`w-95 pl-5 p-10 h-auto rounded-xl ${
+    title === "خصوصی تحریریں" ? "bg-[#F5F5F5]" : ""
+  }`}
+>
         {/* Section Header */}
-        <h2 className="text-center text-2xl font-bold text-[#5D1F42] mb-6">
-{title}        </h2>
+        <h2 className="text-center text-3xl text-[#5D1F42] mb-6">
+          {title}
+        </h2>
 
-        <div className="space-y-6 w-85">
-          {books.map((post, i) => (
-            <div key={i} className="flex bg-white rounded-lg shadow p-3 items-start gap-4">
-
+        <div className="space-y-6 w-85 ">
+          {books.slice(0, visibleCount).map((post, i) => (
+            <div
+              key={i}
+              className="flex   bg-white rounded-lg shadow-xl p-2 items-start gap-4"
+            >
               {/* Text Content */}
               <div className="flex-1 text-right">
                 {/* Date & Title Row */}
                 <div className="flex justify-between items-center mb-1">
-                  {/* Date Badge (right side now) */}
-                  <div className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] text-white px-3 py-1 rounded-[20px] h-[28px] text-xs font-semibold">
-                    {post.date}
+                  {/* Date Badge */}
+                  <div className="bg-gradient-to-r from-[#8E2C62] -ml-2 to-[#5D1F42] text-white px-2 py-0.5 rounded-r-[20px]  text-[14px]">
+                    {post.created_at}
                   </div>
 
-                  {/* Title (now on left side) */}
-                  <h3 className="font-bold text-gray-800  text-[15px]">{post.name}</h3>
+                  {/* Title */}
+                  <h3 className="mt-4 font-medium text-gray-800 text-[16px]">
+                    {post.name}
+                  </h3>
                 </div>
 
                 {/* Description */}
                 <p className="text-gray-600 mt-2 text-sm">{post.description}</p>
               </div>
-
               {/* Image */}
               <img
-                src={post.img}
+                src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
                 alt={post.title}
-                className="w-24 h-20 rounded-lg object-cover"
+                className="w-24 h-24 rounded-[11.07px] object-cover"
               />
             </div>
           ))}
         </div>
-      </div>
-      {/* <div className="mt-35 ">
-        <Gulshan />
-      </div>
-      <div className="mt-30 ">
-        <Literature />
 
+        {/* See More Button */}
+        {visibleCount < books.length && (
+          <div className="text-center mt-4">
+            <button
+              onClick={handleSeeMore}
+              className="px-4 py-2 bg-[#5D1F42] text-white rounded-[30.93px] shadow hover:bg-[#8E2C62] transition"
+            >
+              مزید دیکھیں
+            </button>
+          </div>
+        )}
       </div>
-      <div className="mt-30 ">
-        <Health />
-
-      </div>
-      <div className="mt-30 ">
-        <Chamakte />
-      </div>
-      <div className="mt-30 ">
-        <Ghomane />
-      </div>
-      <div className="mt-30 ">
-        <Fanpare />
-      </div> */}
     </div>
-
-
   );
 }
