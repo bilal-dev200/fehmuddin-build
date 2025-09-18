@@ -58,11 +58,12 @@ const DawatEFikrSwiper = ({ sub }) => {
       {/* Title and Arrows */}
       <div className="flex items-center justify-between mb-4">
         <div className="w-full flex justify-center relative">
-          <div className="bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white text-lg md:text-xl font-bold px-6 py-2 rounded-full">
-            {sub.name}          </div>
+          <div className="bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white text-lg md:text-xl font-bold px-10 py-2 rounded-full w-[200px] text-center">
+  {sub.name}
+</div>
 
           {/* Custom Arrows */}
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 flex gap-1">
+          <div className="absolute -right-4 md:right-0 top-1/2 -translate-y-1/2 flex gap-1">
             {/* Left = Next */}
             <button
               onClick={() => swiperRef.current?.slideNext()}
@@ -133,7 +134,7 @@ const DawatEFikrSwiper = ({ sub }) => {
               </div> */}
               <div
                 dir="rtl"
-                className="bg-white rounded-xl mt-10 mb-20 shadow hover:shadow-md transition duration-300 h-[300px] flex flex-col"
+                className="bg-white rounded-xl mt-10 mb-20 shadow hover:shadow-md transition duration-300 h-[350px] flex flex-col"
               >
                 <img
                   src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}

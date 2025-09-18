@@ -2,7 +2,7 @@
 
 export default function TechPark() {
   return (
-    <div className="-mt-4 w-[830px] -ml-20">
+    <div className="-mt-4 md:w-[830px] -ml-20">
       {/* Top Section with Images */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-2 w-full h-full">
         {/* Left column */}
@@ -63,7 +63,7 @@ export default function TechPark() {
         <img
           src="/Tech.png"
           alt="Tech Park"
-          className="w-[1500px] h-[100px]"
+          className="md:w-[1500px] h-[100px]"
         />
       </div>
     </div>

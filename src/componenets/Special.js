@@ -148,37 +148,42 @@ export default function KhasoosiTahriren({ books = [], title }) {
         </h2>
 
         <div className="space-y-6 w-85 ">
-          {books.slice(0, visibleCount).map((post, i) => (
-            <div
-              key={i}
-              className="flex   bg-white rounded-lg shadow-xl p-2 items-start gap-4"
-            >
-              {/* Text Content */}
-              <div className="flex-1 text-right">
-                {/* Date & Title Row */}
-                <div className="flex justify-between items-center mb-1">
-                  {/* Date Badge */}
-                  <div className="bg-gradient-to-r from-[#8E2C62] -ml-2 to-[#5D1F42] text-white px-2 py-0.5 rounded-r-[20px]  text-[14px]">
-                    {post.created_at}
-                  </div>
+      {books.slice(0, visibleCount).map((post, i) => (
+  <a
+    key={i}
+    href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdf_url}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex bg-white rounded-lg shadow-xl p-2 items-start gap-4 hover:shadow-2xl transition"
+  >
+    {/* Text Content */}
+    <div className="flex-1 text-right">
+      {/* Date & Title Row */}
+      <div className="flex justify-between items-center mb-1">
+        {/* Date Badge */}
+        <div className="bg-gradient-to-r from-[#8E2C62] -ml-2 to-[#5D1F42] text-white px-2 py-0.5 rounded-r-[20px] text-[14px]">
+          {post.created_at}
+        </div>
 
-                  {/* Title */}
-                  <h3 className="mt-4 font-medium text-gray-800 text-[16px]">
-                    {post.name}
-                  </h3>
-                </div>
+        {/* Title */}
+        <h3 className="mt-4 font-medium text-gray-800 text-[16px]">
+          {post.name}
+        </h3>
+      </div>
 
-                {/* Description */}
-                <p className="text-gray-600 mt-2 text-sm">{post.description}</p>
-              </div>
-              {/* Image */}
-              <img
-                src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
-                alt={post.title}
-                className="w-24 h-24 rounded-[11.07px] object-cover"
-              />
-            </div>
-          ))}
+      {/* Description */}
+      <p className="text-gray-600 mt-2 text-sm">{post.description}</p>
+    </div>
+
+    {/* Image */}
+    <img
+      src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
+      alt={post.title}
+      className="w-24 h-24 rounded-[11.07px] object-cover"
+    />
+  </a>
+))}
+
         </div>
 
         {/* See More Button */}

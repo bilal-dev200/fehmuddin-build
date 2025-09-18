@@ -93,16 +93,23 @@ export default function UrduMonthSelector({ onFilterChange }) {
 
   return (
     <div className="flex flex-col gap-4 items-end w-full">
-      {/* Year Dropdown */}
-      <select
-        className="px-10 py-2 rounded-full bg-[#8E2C62] text-white font-bold"
-        value={selectedYear}
-        onChange={handleYearChange}
-      >
-        {years.map((year) => (
-          <option key={year} value={year}>{year}</option>
-        ))}
-      </select>
+   <div className="relative inline-block -ml-10">
+  <select
+    className="appearance-none text-3xl  px-5 py-2 pr-14 -ml0 rounded-full bg-[#8E2C62] text-white"
+    value={selectedYear}
+    onChange={handleYearChange}
+  >
+    {years.map((year) => (
+      <option key={year} value={year}>{year}</option>
+    ))}
+  </select>
+
+  {/* Custom Dropdown Icon */}
+  <span className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+    ▼
+  </span>
+</div>
+
 
       {/* Months Buttons */}
       <div dir="rtl" className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 justify-items-center w-full">

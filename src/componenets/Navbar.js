@@ -19,12 +19,12 @@ const Navbar = () => {
   //           href: `/${cat.slug}`,
 
   //         }));
-            
+
   //         setNavItems(formatted);
   //       }
   //     });
   // }, []);
-useEffect(() => {
+  useEffect(() => {
     categoriesApi.getCategories().then((res) => {
       if (res?.data) {
         const formatted = res.data
@@ -34,10 +34,13 @@ useEffect(() => {
             href: `/${cat.slug}`,
           }))
           .reverse(); // 👈 yahan sahi tarike se chain kiya
-        setNavItems(formatted);
+        setNavItems([...formatted, {id: 18, name: 'ای میگزین', href:'/magazine'}]);
       }
     });
   }, []);
+useEffect(() => {
+  console.log("NAV", navItems);
+}, [navItems]);
 
   const handleCategoryClick = (id) => {
     console.log("Selected Category ID:", id);
@@ -79,16 +82,16 @@ useEffect(() => {
 };
 
 export default function PageWithNavbarAndBanner() {
-    const [banners, setBanners] = useState([]);
-// useEffect(() => {
-//   categoriesApi.Banner().then((res) => {   // 👈 yahan () lagao
-//     if (res?.data) {
-//       setBanners(res.data);
-//       console.log(res.data, "ddd");
-//     }
-//   });
-// }, []);
-useEffect(() => {
+  const [banners, setBanners] = useState([]);
+  // useEffect(() => {
+  //   categoriesApi.Banner().then((res) => {   // 👈 yahan () lagao
+  //     if (res?.data) {
+  //       setBanners(res.data);
+  //       console.log(res.data, "ddd");
+  //     }
+  //   });
+  // }, []);
+  useEffect(() => {
     categoriesApi.Banner().then((res) => {
       if (res?.data) {
         // order field ke hisaab se sort kar liya
@@ -116,37 +119,37 @@ useEffect(() => {
           className="rounded-lg w-full md:w-1/3 cursor-pointer"
         />
       </div> */}
-       <div className=" container mx-auto flex flex-col md:flex-row gap-4 mt-6 md:mt-8 px-4">
-      {banners.length > 0 ? (
-        <>
-          <img
-  src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[0]?.url}`}
-            alt={banners[0]?.title || "Banner 1"}
-            className="rounded-lg w-full md:w-2/3 cursor-pointer"
-          />
-          {banners[1] && (
+      <div className=" container mx-auto flex flex-col md:flex-row gap-4 mt-6 md:mt-8 px-4">
+        {banners.length > 0 ? (
+          <>
             <img
-    src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[1]?.url}`}
-              alt={banners[1]?.title || "Banner 2"}
+              src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[0]?.url}`}
+              alt={banners[0]?.title || "Banner 1"}
+              className="rounded-lg w-full md:w-2/3 cursor-pointer"
+            />
+            {banners[1] && (
+              <img
+                src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[1]?.url}`}
+                alt={banners[1]?.title || "Banner 2"}
+                className="rounded-lg w-full md:w-1/3 cursor-pointer"
+              />
+            )}
+          </>
+        ) : (
+          <>
+            <img
+              src="/Rectangle 205.png"
+              alt="Banner 1"
+              className="rounded-lg w-full md:w-2/3 cursor-pointer"
+            />
+            <img
+              src="/Rectangle 204.png"
+              alt="Banner 2"
               className="rounded-lg w-full md:w-1/3 cursor-pointer"
             />
-          )}
-        </>
-      ) : (
-        <>
-          <img
-            src="/Rectangle 205.png"
-            alt="Banner 1"
-            className="rounded-lg w-full md:w-2/3 cursor-pointer"
-          />
-          <img
-            src="/Rectangle 204.png"
-            alt="Banner 2"
-            className="rounded-lg w-full md:w-1/3 cursor-pointer"
-          />
-        </>
-      )}
-    </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }
