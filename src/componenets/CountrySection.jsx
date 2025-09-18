@@ -96,15 +96,35 @@ const CountrySection = ({ sub }) => {
   for (let i = 0; i < cards.length; i += 4) {
     groupedCards.push(cards.slice(i, i + 4));
   }
+  const urduMonths = [
+    "جنوری", "فروری", "مارچ", "اپریل",
+    "مئی", "جون", "جولائی", "اگست",
+    "ستمبر", "اکتوبر", "نومبر", "دسمبر"
+  ];
+const formatYearMonth = (value) => {
+  if (!value) return { monthName: "", year: "" };
+  const [year, month] = value.split("-");
+  const monthIndex = parseInt(month, 10) - 1;
+  return {
+    monthName: urduMonths[monthIndex] || "",
+    year,
+  };
+};
+const { monthName, year } = formatYearMonth(sub?.name);
 
   return (
     <div dir="rtl" className="bg-white px-4 md:px-12 font-urdu" id="Country">
       {/* Title and Arrows */}
       <div className="flex items-center justify-between mb-4">
         <div className="w-full flex justify-center relative">
-          <div className="bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white text-lg md:text-xl font-bold px-6 py-2 rounded-full">
-            {sub?.name}
-          </div>
+        <div className="bg-gradient-to-r from-[#72253e] to-[#7a2f5a] 
+                text-white text-lg md:text-xl font-bold 
+                px-6 py-2 rounded-full flex items-center gap-3">
+  <span>{monthName}</span>
+  <span>{year}</span>
+</div>
+
+
 
           <div dir="ltr" className="absolute right-0 top-1/2 -translate-y-1/2 flex gap-1">
             {/* Left = Next */}
@@ -193,7 +213,7 @@ const CountrySection = ({ sub }) => {
                   {/* Content right side with rtl */}
                   <div dir="rtl" className="text-right flex-1">
                     <h4 className="font-bold text-[16px] mb-1">{card.name}</h4>
-                    <p className="text-[16px]">{card.description}</p>
+                    <p className="text-sm">{card.description}</p>
                   </div>
                 </div>
 

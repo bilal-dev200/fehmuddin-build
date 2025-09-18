@@ -2,7 +2,7 @@
 
 export default function TechPark() {
   return (
-    <div className="py-15 flex flex-col gap-3">
+    <div className="-mt-4 w-[830px] -ml-20">
       {/* Top Section with Images */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-2 w-full h-full">
         {/* Left column */}
@@ -59,11 +59,11 @@ export default function TechPark() {
       </div>
 
       {/* Bottom Banner */}
-      <div className="flexjustify-center">
+      <div className="w-full ">
         <img
           src="/Tech.png"
           alt="Tech Park"
-          className="w-full max-w-[900px] h-[100px] object-contain"
+          className="w-[1500px] h-[100px]"
         />
       </div>
     </div>

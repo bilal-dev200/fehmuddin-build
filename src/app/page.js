@@ -81,6 +81,7 @@
 
 "use client";
 import Hijab from "@/componenets/Hijab ";
+import HomeCardLayout from "@/componenets/HomeCardLayout";
 import NewTahririn from "@/componenets/NewTahririn";
 import KhasoosiTahriren from "@/componenets/Special";
 import TechPark from "@/componenets/TechPark";
@@ -110,19 +111,18 @@ export default function Home() {
     "چمکتے تارے": KhasoosiTahriren,
    "سیر و تفریح": KhasoosiTahriren,
    "فن پارے": KhasoosiTahriren,
-
-
     "نئی تحریریں": NewTahririn,
     "حجاب و حیا": Hijab,
-    "نئی سوچ نیا سفر": NewTahririn,
-    History: Hijab,
-    Science: NewTahririn,
-    Tech: TechPark,
+    "نئی سوچ نیا سفر": HomeCardLayout,
+    "قدرتی آفات":NewTahririn,
+    // History: Hijab,
+    // Science: NewTahririn,
+    // Tech: TechPark,
   };
 
   const layoutMap = {
     left: ["خصوصی تحریریں", "گلشن تبسم", "بزم ادب","جام صحت","چمکتے تارے","سیر و تفریح","فن پارے"],
-    right: ["نئی تحریریں", "حجاب و حیا", "نئی سوچ نیا سفر", "4", "History", "Science", "Tech"], // ye keys right column mai
+    right: ["نئی تحریریں", "حجاب و حیا", "نئی سوچ نیا سفر", "قدرتی آفات", "History", "Science", "Tech"], // ye keys right column mai
   };
 
   return (
@@ -152,8 +152,14 @@ export default function Home() {
               )
             );
           })}
+          <TechPark/> 
+
+          
         </div>
+      
       </div>
+      
     </div>
   );
 }
+

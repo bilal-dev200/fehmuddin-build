@@ -110,7 +110,7 @@ export default function UrduMonthSelector({ onFilterChange }) {
           <button
             key={month}
             onClick={() => handleMonthChange(month)}
-            className={`px-6 py-3 rounded-[20px] font-bold w-full sm:w-auto
+            className={`  px-6 py-3 md:px-18 md:py-3 rounded-[20px] font-bold w-full sm:w-auto
               ${selectedMonth === month
                 ? "bg-[#8E2C62] text-white text-[24px]"
                 : "bg-[#CDCDCD] text-white text-[24px]"}

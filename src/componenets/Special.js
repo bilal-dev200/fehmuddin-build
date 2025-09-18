@@ -113,20 +113,26 @@
 
 "use client";
 import { useState } from "react";
-// import Gulshan from "@/componenets/Gulshan";
-// import Literature from "@/componenets/Literature";
-// import Health from "@/componenets/Health";
-// import Ghomane from "@/componenets/Ghomane";
-// import Fanpare from "@/componenets/Fanpare";
-// import Chamakte from "@/componenets/Chamakte";
+
 
 export default function KhasoosiTahriren({ books = [], title }) {
   // default sirf 2 books show hongi
-  const [visibleCount, setVisibleCount] = useState(2);
+  const [visibleCount, setVisibleCount] = useState(
+    title === "خصوصی تحریریں" ? books.length : 2
+  );
 
   // click par sari books show kar dena
   const handleSeeMore = () => {
     setVisibleCount(books.length);
+  };
+  const handleToggle = () => {
+    if (visibleCount < books.length) {
+      // show all books
+      setVisibleCount(books.length);
+    } else {
+      // reset back to 2
+      setVisibleCount(2);
+    }
   };
 
   return (
@@ -176,13 +182,23 @@ export default function KhasoosiTahriren({ books = [], title }) {
         </div>
 
         {/* See More Button */}
-        {visibleCount < books.length && (
+        {/* {visibleCount < books.length && (
           <div className="text-center mt-4">
             <button
               onClick={handleSeeMore}
               className="px-4 py-2 bg-[#5D1F42] text-white rounded-[30.93px] shadow hover:bg-[#8E2C62] transition"
             >
               مزید دیکھیں
+            </button>
+          </div>
+        )} */}
+      {title !== "خصوصی تحریریں" && books.length > 2 && (
+          <div className="text-center mt-4">
+            <button
+              onClick={handleToggle}
+              className="px-4 py-2 bg-[#5D1F42] text-white rounded-[30.93px] shadow hover:bg-[#8E2C62] transition"
+            >
+              {visibleCount < books.length ? "مزید دیکھیں" : "کم دیکھیں"}
             </button>
           </div>
         )}

@@ -140,9 +140,9 @@ const DawatEFikrSwiper = ({ sub }) => {
     alt={card.name}
     className="w-full h-[220px] object-cover rounded-t-xl"
   />
-  <div className="p-3 text-right text-[12px] text-black flex-1 flex flex-col">
-    <h4 className="font-bold mb-1 line-clamp-1">{card.name}</h4>
-    <p className="text-[12px] line-clamp-3">{card.description}</p>
+  <div className="p-3 text-right  text-black flex-1 flex flex-col">
+    <h4 className="font-bold text-[16px] mb-1 line-clamp-1">{card.name}</h4>
+    <p className="text-sm line-clamp-3">{card.description}</p>
   </div>
 </div>
 
