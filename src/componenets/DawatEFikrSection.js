@@ -54,7 +54,7 @@ const DawatEFikrSwiper = ({ sub }) => {
   const cards = sub?.books || [];
 
   return (
-    <div   className=" mx-auto bg-white w-full px-4 md:px-10 font-urdu">
+    <div className=" mx-auto bg-white w-full px-4 md:px-10 font-urdu">
       {/* Title and Arrows */}
       <div className="flex items-center justify-between mb-4">
         <div className="w-full flex justify-center relative">
@@ -92,8 +92,8 @@ const DawatEFikrSwiper = ({ sub }) => {
 
       {/* Swiper */}
       <Swiper
-      dir="rtl"
-      className="m-auto"
+        dir="rtl"
+        className="m-auto"
         spaceBetween={20}
         slidesPerView={1.5}
         onSwiper={(swiper) => {
@@ -114,8 +114,8 @@ const DawatEFikrSwiper = ({ sub }) => {
       >
         {cards.map((card, index) => (
           <SwiperSlide key={index} className="  ">
-            <a 
-            dir="rtl"
+            <a
+              dir="rtl"
               href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -132,21 +132,19 @@ const DawatEFikrSwiper = ({ sub }) => {
                 </div>
               </div> */}
               <div
-  dir="rtl"
-  className="bg-white rounded-xl mt-10 mb-20 shadow hover:shadow-md transition duration-300 h-[300px] flex flex-col"
->
-  <img
-    src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
-    alt={card.name}
-    className="w-full h-[220px] object-cover rounded-t-xl"
-  />
-  <div className="p-3 text-right  text-black flex-1 flex flex-col">
-    <h4 className="font-bold text-[16px] mb-1 line-clamp-1">{card.name}</h4>
-    <p className="text-sm line-clamp-3">{card.description}</p>
-  </div>
-</div>
-
-
+                dir="rtl"
+                className="bg-white rounded-xl mt-10 mb-20 shadow hover:shadow-md transition duration-300 h-[300px] flex flex-col"
+              >
+                <img
+                  src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
+                  alt={card.name}
+                  className="w-full h-[220px] object-cover rounded-t-xl"
+                />
+                <div className="p-3 text-right  text-black flex-1 flex flex-col">
+                  <h4 className="font-bold text-[16px] mb-1 line-clamp-1">{card.name}</h4>
+                  <p className="text-sm line-clamp-3">{card.description}</p>
+                </div>
+              </div>
             </a>
           </SwiperSlide>
         ))}
