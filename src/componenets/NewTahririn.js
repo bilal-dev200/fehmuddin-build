@@ -61,26 +61,53 @@ export default function NewTahririn({ books = [], title }) {
       {/* Cards */}
       <div dir="rtl" className="mt-6  grid grid-cols-1  sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 md:-ml-20 gap-10">
         {books.map((post, i) => (
-          <div key={i} className=" flex flex-col  items-center text-right">
-            <div className="md:w-[200px] w-full p-1   h-[250px] rounded-xl shadow-xl  flex flex-col">
+          // <div key={i} className=" flex flex-col  items-center text-right">
+          //   <div className="md:w-[200px] w-full p-1   h-[250px] rounded-xl shadow-xl  flex flex-col">
+          //     {/* Image */}
+          //     <img
+          //       // src={post.img}
+          //         src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
+
+          //       alt={post.title}
+          //       className="rounded-[10px] h-40 w-full object-cover"
+          //     />
+
+          //     {/* Text Content */}
+          //     <div className="px-1 W-full py-2 flex-1 flex flex-col p-10 ">
+          //       <h3 className="text-[16px] text-gray-800">{post.name}</h3>
+          //       <p className="text-gray-600 text-sm mt-2 font-[400] line-clamp-4">
+          //         {post.description}
+          //       </p>
+          //     </div>
+          //   </div>
+          // </div>
+          <div
+            key={i}
+            className="flex flex-col items-center text-right"
+          >
+            <a
+              href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="md:w-[200px] w-full p-1 h-[250px] rounded-xl shadow-xl flex flex-col"
+            >
               {/* Image */}
               <img
-                // src={post.img}
-                  src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
-
+                src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
                 alt={post.title}
                 className="rounded-[10px] h-40 w-full object-cover"
               />
 
               {/* Text Content */}
-              <div className="px-1 W-full py-2 flex-1 flex flex-col p-10 ">
+              <div className="px-1 w-full py-2 flex-1 flex flex-col p-10">
                 <h3 className="text-[16px] text-gray-800">{post.name}</h3>
                 <p className="text-gray-600 text-sm mt-2 font-[400] line-clamp-4">
                   {post.description}
                 </p>
               </div>
-            </div>
+            </a>
           </div>
+
         ))}
       </div>
 

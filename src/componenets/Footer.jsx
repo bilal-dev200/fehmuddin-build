@@ -300,7 +300,7 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="w-full sm:w-auto">
+              {/* <div className="w-full sm:w-auto">
                 <h4 className="font-bold text-[16px] mb-2">ہمارا نیوزلیٹر سبسکرائب کریں</h4>
                 <div className="flex">
                   <input
@@ -313,6 +313,20 @@ export default function Footer() {
                   <button
                     onClick={handleSubscribe}
                     className="bg-green-600 px-4 rounded-r text-white text-sm"
+                  >
+                    بھیجیں
+                  </button>
+                </div>
+              </div> */}
+              <div className="mt-4">
+                <h4 className="font-bold mb-2">ہمارا نیوزلیٹر سبسکرائب کریں</h4>
+                <div className="relative w-full">
+                  <input
+                    placeholder="ای میل درج کریں"
+                    className="p-2 pr-4 px-2 w-[220px] rounded bg-white text-black  text-sm"
+                  />
+                  <button
+                    className="absolute w-24 ltr:right-30 rtl:left-2 top-1/2 -translate-y-1/2 bg-[#39B54A] px-4 py-1 rounded text-white text-sm"
                   >
                     بھیجیں
                   </button>
@@ -381,18 +395,34 @@ export default function Footer() {
               <span className="font-semibold">پتہ:</span> خیابانِ جامی، فیز IV، ڈی ایچ اے کراچی
             </p>
 
-            <div className="mt-4">
+            {/* <div className="mt-4">
               <h4 className="font-bold mb-2">ہمارا نیوزلیٹر سبسکرائب کریں</h4>
               <div className="flex">
                 <input
                   placeholder="ای میل درج کریں"
                   className="p-2 px-3 rounded-l bg-white text-black w-full text-sm"
+                  
                 />
                 <button className="bg-[#72253e] px-4 rounded-r text-white text-sm">
                   بھیجیں
                 </button>
               </div>
+            </div> */}
+            <div className="mt-4">
+              <h4 className="font-bold mb-2">ہمارا نیوزلیٹر سبسکرائب کریں</h4>
+              <div className="relative w-full">
+                <input
+                  placeholder="ای میل درج کریں"
+                  className="p-2 pr-4 px-2 w-[220px] rounded bg-white text-black  text-sm"
+                />
+                <button
+                  className="absolute w-24 ltr:right-30 rtl:left-2 top-1/2 -translate-y-1/2 bg-[#72253e] px-4 py-1 rounded text-white text-sm"
+                >
+                  بھیجیں
+                </button>
+              </div>
             </div>
+
           </div>
         </div>
 

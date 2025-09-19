@@ -215,16 +215,22 @@ import { categoriesApi } from "@/lib/api/category";
 import CountrySection from "@/componenets/CountrySection";
 import DawatEFikrSwiper from "@/componenets/DawatEFikrSection";
 import UrduMonthSelector from "@/componenets/UrduMonthSelector";
+import Loader from "@/componenets/Loader";
 
 const Page = () => {
   const [yearWiseData, setYearWiseData] = useState({});
   const [filters, setFilters] = useState({ year: null, month: null });
+  const [loading, setLoading] = useState(false); // 👈 loader state
 
   // 🔹 API Call handler
   const fetchData = (year, month) => {
+        setLoading(true); // start loader
+
     categoriesApi.yearWise(year, month).then((res) => {
       const payload = res?.data?.data ?? res?.data ?? {};
       setYearWiseData(payload);
+            setLoading(false); // stop loader
+
       console.log("YearWiseData:", payload);
     });
   };
@@ -241,12 +247,32 @@ const Page = () => {
   };
 
   return (
-    <div className="p-10">
+    <div className=" p-4">
       {/* Pass handler to UrduMonthSelector */}
       <UrduMonthSelector onFilterChange={handleFilterChange} />
 
-      <div className="mt-10">
+      {/* <div className="mt-10">
         {Object.keys(yearWiseData).length > 0 ? (
+          Object.entries(yearWiseData)
+            .reverse()
+            .map(([year, books], yearIndex) => (
+              <section key={year} className="mb-10">
+                {yearIndex % 2 === 0 ? (
+                  <CountrySection sub={{ name: year, books: books ?? [] }} />
+                ) : (
+                  <DawatEFikrSwiper sub={{ name: year, books: books ?? [] }} />
+                )}
+              </section>
+            ))
+        ) : (
+          <p className="text-center">No year found</p>
+        )}
+      </div> */}
+      
+      <div className="mt-10">
+        {loading ? ( // 👈 loader show
+          <Loader />
+        ) : Object.keys(yearWiseData).length > 0 ? (
           Object.entries(yearWiseData)
             .reverse()
             .map(([year, books], yearIndex) => (

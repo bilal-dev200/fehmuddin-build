@@ -228,7 +228,12 @@ import React, { useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import "swiper/css";
+import { Archivo_Black } from "next/font/google";
 
+const archivoBlack = Archivo_Black({
+  subsets: ["latin"],
+  weight: "400",
+});
 const CountrySection = ({ sub }) => {
   const swiperRef = useRef(null);
   const [progress, setProgress] = useState(0);
@@ -256,14 +261,28 @@ const CountrySection = ({ sub }) => {
   const { monthName, year } = formatYearMonth(sub?.name);
 
   return (
-    <div dir="rtl" className="bg-white px-4 md:px-12 font-urdu" id="Country">
+    <div dir="rtl" className="bg-white px-4 mt-5 md:px-6 font-urdu" id="Country">
       {/* Title and Arrows */}
       <div className="flex items-center justify-between mb-4">
         <div className="w-full flex justify-center relative">
-          <div className="bg-[#72253e] text-white text-lg md:text-xl font-bold px-10 py-2 rounded-full w-[200px] text-center">
+          <div className="bg-[#72253e] gap-3 text-white text-2xl md:text-2xl font-bold px-10 py-2 rounded-full w-[200px] text-center">
             <span className="mx-1">{monthName}</span>
-            <span>{year}</span>
-          </div>
+            <span
+              className={`${!isNaN(Number(year))
+                  ? `${archivoBlack.className} text-[24px]`
+                  : "text-lg md:text-2xl"
+                }`}
+            >
+              {year}
+            </span>          </div>
+          {/* <div
+  className={`bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white font-bold px-10 py-2 rounded-full w-[200px] text-center 
+    ${!isNaN(Number(year)) ? `${archivoBlack.className} text-[48px]` : "text-lg md:text-2xl font-urdu"}`}
+>
+  <span className="mx-1">{monthName}</span>
+  <span>{year}</span>
+</div> */}
+
 
           <div
             dir="ltr"
@@ -287,7 +306,7 @@ const CountrySection = ({ sub }) => {
       </div>
 
       {/* Progress bar */}
-      <div className="w-full h-[5px] bg-gray-300 rounded-md overflow-hidden mb-4">
+      <div className="w-full h-[5px] mt-10 bg-gray-300 rounded-md overflow-hidden mb-4">
         <div
           className="h-full bg-[#72253e] transition-all duration-300"
           style={{ width: `${progress}%` }}
@@ -311,14 +330,14 @@ const CountrySection = ({ sub }) => {
         breakpoints={{
           640: { slidesPerView: 1.1 },
           768: { slidesPerView: 1.5 },
-          1024: { slidesPerView: 2 },
+          1024: { slidesPerView: 4 },
           1280: { slidesPerView: 2.5 },
         }}
         className="w-full"
       >
         {groupedCards.map((group, index) => (
           <SwiperSlide key={index}>
-            <div dir="rtl" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div dir="rtl" className="grid grid-cols-2  md:w-[1050px] sm:grid-cols-4 gap-7">
               {group.map((card, i) => (
                 <a
                   key={i}

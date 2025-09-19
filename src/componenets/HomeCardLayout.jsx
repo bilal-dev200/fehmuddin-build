@@ -15,8 +15,9 @@ const HomeCardLayout = ({ books = [], title }) => {
             {/* Cards */}
             <div dir="rtl" className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
                 {books.map((post, i) => (
-                    <div key={i} className="flex flex-col items-center text-right">
-                        <div className="w-full p-1 h-[250px] rounded-xl shadow-xl flex flex-col">
+                    <a                   href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
+ key={i} className="flex flex-col items-center text-right">
+                        <div className="w-full p-1 h-[280px] rounded-xl shadow-xl flex flex-col">
                             {/* Image */}
                             <img
                                 src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
@@ -32,7 +33,7 @@ const HomeCardLayout = ({ books = [], title }) => {
                                 </p>
                             </div>
                         </div>
-                    </div>
+                    </a>
                 ))}
             </div>
 

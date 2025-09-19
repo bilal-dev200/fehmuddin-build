@@ -3,6 +3,12 @@ import React, { useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import "swiper/css";
+import { Archivo_Black } from "next/font/google";
+
+const archivoBlack = Archivo_Black({
+  subsets: ["latin"],
+  weight: "400",
+});
 
 const DawatEFikrSwiper = ({ sub }) => {
   const swiperRef = useRef(null);
@@ -53,15 +59,23 @@ const DawatEFikrSwiper = ({ sub }) => {
   // ];
   const cards = sub?.books || [];
 
+  console.log('sub.name', !!Number(sub.name))
+  console.log('sub.test', !!Number('test'))
+
   return (
-    <div className=" mx-auto bg-white w-full px-4 md:px-10 font-urdu">
+    <div className=" mx-auto mt-5 bg-white w-full px-4 md:px-6 font-urdu">
       {/* Title and Arrows */}
       <div className="flex items-center justify-between mb-4">
         <div className="w-full flex justify-center relative">
-          <div className="bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white text-lg md:text-xl font-bold px-10 py-2 rounded-full w-[200px] text-center">
-  {sub.name}
-</div>
-
+          {/* <div className="bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white text-lg md:text-2xl font-bold px-10 py-2 rounded-full w-[200px] text-center">
+            {sub.name}
+          </div> */}
+          <div
+            className={`bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white font-bold px-10 py-2 rounded-full w-[200px] text-center 
+    ${!isNaN(Number(sub.name)) ? `${archivoBlack.className} text-[24px]` : "text-[24px] md:text-2xl font-urdu"}`}
+          >
+            {sub.name}
+          </div>
           {/* Custom Arrows */}
           <div className="absolute -right-4 md:right-0 top-1/2 -translate-y-1/2 flex gap-1">
             {/* Left = Next */}
@@ -84,7 +98,7 @@ const DawatEFikrSwiper = ({ sub }) => {
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full h-[5px] bg-gray-300 rounded-md overflow-hidden mt-15 mb-4">
+      <div className="w-full h-[5px] bg-gray-300 rounded-md overflow-hidden mt-10 mb-4">
         <div
           className="h-full bg-[#72253e] transition-all duration-300"
           style={{ width: `${progress}%` }}

@@ -33,3 +33,7 @@ body {
   color: var(--foreground);
     overflow-x: hidden;
 }
+
+.font-alumni {
+  font-family: 'Alumni Sans SC', sans-serif;
+}

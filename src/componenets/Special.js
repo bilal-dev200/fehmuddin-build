@@ -151,7 +151,7 @@ export default function KhasoosiTahriren({ books = [], title }) {
       {books.slice(0, visibleCount).map((post, i) => (
   <a
     key={i}
-    href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdf_url}`}
+    href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
     target="_blank"
     rel="noopener noreferrer"
     className="flex bg-white rounded-lg shadow-xl p-2 items-start gap-4 hover:shadow-2xl transition"

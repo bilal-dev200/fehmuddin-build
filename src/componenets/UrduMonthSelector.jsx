@@ -66,7 +66,13 @@
 
 "use client";
 import { useState } from "react";
+import { RiArrowDropDownLine } from "react-icons/ri";
+import { Alumni_Sans_SC } from "next/font/google";
 
+const alumniSans = Alumni_Sans_SC({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+});
 export default function UrduMonthSelector({ onFilterChange }) {
   const years = [2023, 2024, 2025, 2026];
   const [selectedYear, setSelectedYear] = useState(2025);
@@ -92,21 +98,21 @@ export default function UrduMonthSelector({ onFilterChange }) {
   };
 
   return (
-    <div className="flex flex-col gap-4 items-end w-full">
-   <div className="relative inline-block -ml-10">
+    <div className="flex flex-col gap-4 items-end mt-10 w-full">
+   <div className="relative inline-block md:-ml-10">
   <select
-    className="appearance-none text-3xl  px-5 py-2 pr-14 -ml0 rounded-full bg-[#8E2C62] text-white"
+    className={`appearance-none text-4xl ${alumniSans.className}  px-10 py-2 pr-14 -ml0 rounded-full bg-[#8E2C62] text-white`}
     value={selectedYear}
     onChange={handleYearChange}
   >
     {years.map((year) => (
-      <option key={year} value={year}>{year}</option>
+      <option className="mt-3" key={year} value={year}>{year}</option>
     ))}
   </select>
 
   {/* Custom Dropdown Icon */}
-  <span className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
-    ▼
+  <span className="absolute font-alumni inset-y-1 right-3 mt-1 text-white flex items-center pointer-events-none">
+    <RiArrowDropDownLine size={40}/>
   </span>
 </div>
 
