@@ -224,7 +224,7 @@
 
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useMemo } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import "swiper/css";
@@ -240,11 +240,23 @@ const CountrySection = ({ sub }) => {
   const cards = sub?.books || [];
 
   // Group cards into chunks of 4 (2 rows × 2 columns)
-  const groupedCards = [];
-  for (let i = 0; i < cards.length; i += 4) {
-    groupedCards.push(cards.slice(i, i + 4));
-  }
-
+  // const groupedCards = [];
+  // for (let i = 0; i < cards.length; i += 8) {
+  //   groupedCards.push(cards.slice(i, i + 8));
+  // }
+// const groupSize = typeof window !== "undefined" && window.innerWidth < 768 ? 4 : 8;
+// for (let i = 0; i < cards.length; i += groupSize) {
+//   groupedCards.push(cards.slice(i, i + groupSize));
+// }
+const groupedCards = useMemo(() => {
+    const size =
+      typeof window !== "undefined" && window.innerWidth < 768 ? 4 : 8; // 4 cards for mobile, 8 for desktop
+    const groups = [];
+    for (let i = 0; i < cards.length; i += size) {
+      groups.push(cards.slice(i, i + size));
+    }
+    return groups;
+  }, [cards]);
   const urduMonths = [
     "جنوری", "فروری", "مارچ", "اپریل",
     "مئی", "جون", "جولائی", "اگست",
@@ -269,8 +281,8 @@ const CountrySection = ({ sub }) => {
             <span className="mx-1">{monthName}</span>
             <span
               className={`${!isNaN(Number(year))
-                  ? `${archivoBlack.className} text-[24px]`
-                  : "text-lg md:text-2xl"
+                ? `${archivoBlack.className} text-[24px]`
+                : "text-lg md:text-2xl"
                 }`}
             >
               {year}
@@ -316,7 +328,7 @@ const CountrySection = ({ sub }) => {
       {/* Swiper Slides */}
       <Swiper
         spaceBetween={15}
-        slidesPerView={1}
+        slidesPerView={2}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
@@ -328,17 +340,56 @@ const CountrySection = ({ sub }) => {
           setProgress(Math.min(percent, 100));
         }}
         breakpoints={{
+              320: { slidesPerView: 1 },   // mobile → 1 slide (andar 2x2 = 4 cards)
           640: { slidesPerView: 1.1 },
-          768: { slidesPerView: 1.5 },
-          1024: { slidesPerView: 4 },
-          1280: { slidesPerView: 2.5 },
+          768: { slidesPerView: 1 },
+          1024: { slidesPerView: 1 },
+          1280: { slidesPerView: 1 },
         }}
-        className="w-full"
+        className="w-full flex flex-col"
       >
         {groupedCards.map((group, index) => (
+          // <SwiperSlide key={index}>
+          //   <div dir="rtl" className="grid grid-cols-2 w-full mdw-[1050px] sm:grid-cols-4 gap-7">
+          //     {group.map((card, i) => (
+          //       <a
+          //         key={i}
+          //         href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
+          //         target="_blank"
+          //         rel="noopener noreferrer"
+          //         className="block"
+          //       >
+          //         <div className="bg-white rounded-xl mt-2 mb-4 shadow hover:shadow-md transition duration-200 flex items-center px-3 py-3 gap-3">
+          //           {/* Image left side */}
+          //           <div className="w-[70px] h-[70px] md:w-[80px] md:h-[80px] flex-shrink-0">
+          //             <img
+          //               src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
+          //               alt={card.name}
+          //               className="w-full h-full object-cover rounded-md"
+          //             />
+          //           </div>
+
+          //           {/* Content right side */}
+          //           <div dir="rtl" className="text-right flex-1">
+          //             <h4 className="font-bold text-[15px] md:text-[16px] mb-1">
+          //               {card.name}
+          //             </h4>
+          //             <p className="text-sm line-clamp-2">{card.description}</p>
+          //           </div>
+          //         </div>
+          //       </a>
+          //     ))}
+          //   </div>
+          // </SwiperSlide>
           <SwiperSlide key={index}>
-            <div dir="rtl" className="grid grid-cols-2  md:w-[1050px] sm:grid-cols-4 gap-7">
-              {group.map((card, i) => (
+ <div
+        dir="rtl"
+        className="grid 
+          grid-cols-2 gap-4       /* default: 2 cols (mobile) */
+          sm:grid-cols-2 sm:gap-5 /* tablet bhi 2 cols */
+          md:grid-cols-4 md:gap-6 /* desktop: 4 cols */
+        "
+      >              {group.map((card, i) => (
                 <a
                   key={i}
                   href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
@@ -368,6 +419,7 @@ const CountrySection = ({ sub }) => {
               ))}
             </div>
           </SwiperSlide>
+
         ))}
       </Swiper>
     </div>
