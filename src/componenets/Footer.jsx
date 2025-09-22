@@ -261,7 +261,7 @@ export default function Footer() {
         dir="rtl"
         className="bg-[#0077c8] text-white pt-10 pb-6"
       >
-        <div className="max-w-[1300px] mx-auto px-10 flex flex-col md:flex-row flex-wrap gap-8 text-sm justify-between">
+        <div className="max-w-[1300px] mx-auto px-3 md:px-10 flex flex-col md:flex-row flex-wrap gap-8 text-sm justify-between">
 
           {/* بایاں سیکشن */}
           <div className="bg-[#f15a29] rounded-xl p-3 w-full md:max-w-[420px] text-white">
