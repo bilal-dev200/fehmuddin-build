@@ -1,7 +1,7 @@
 
 
 
-export default function NewTahririn({ books = [], title }) {
+export default function  NewTahririn({ books = [], title }) {
   // const posts = [
   //   {
   //     img: "/NewTahririn4.png",
@@ -49,12 +49,12 @@ export default function NewTahririn({ books = [], title }) {
   // ];
 
   return (
-    <div className="">
+    <div className="mt-5">
       {/* Section Header */}
-      <div className="flex justify-end mr-23 sm:-mr-10 md:mr-25 lg:-mr-3">
+      <div className="flex justify-end  sm:-mr-10 md:mr-25 lg:-mr-3">
 
         <h2 className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] text-white px-18 py-3 rounded-l-full text-2xl font-bold inline-block whitespace-nowrap">
-          {title}   {/* 👈 API ki key show hogi */}
+          {title} 
         </h2>
       </div>
 

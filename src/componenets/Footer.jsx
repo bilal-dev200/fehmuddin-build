@@ -225,9 +225,10 @@ import { useEffect, useState } from "react";
 import { categoriesApi } from "@/lib/api/category";
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
+  // const [email, setEmail] = useState("");
   const [socialLinks, setSocialLinks] = useState([]);
-
+  const [email1, setEmail1] = useState("");
+  const [email2, setEmail2] = useState("");
   useEffect(() => {
     const fetchLinks = async () => {
       try {
@@ -240,12 +241,24 @@ export default function Footer() {
     fetchLinks();
   }, []);
 
-  const handleSubscribe = async () => {
+  // const handleSubscribe = async () => {
+  //   try {
+  //     const payload = email ? { email } : undefined;
+  //     const res = await categoriesApi.subcribers(payload);
+  //     alert("آپ کا سبسکرپشن کامیاب رہا۔ شکریہ!");
+  //     setEmail("");
+  //   } catch (err) {
+  //     alert("کچھ مسئلہ آ گیا ہے، دوبارہ کوشش کریں!");
+  //   }
+  // };
+  const handleSubscribe = async (email, type) => {
     try {
-      const payload = email ? { name: "Website User", email } : undefined;
-      const res = await categoriesApi.subcribers(payload);
+      if (!email) return alert("ای میل درج کریں");
+      const payload = { email, type }; // <-- type bheja
+      await categoriesApi.subcribers(payload);
       alert("آپ کا سبسکرپشن کامیاب رہا۔ شکریہ!");
-      setEmail("");
+      if (type === 1) setEmail1("");
+      if (type === 2) setEmail2("");
     } catch (err) {
       alert("کچھ مسئلہ آ گیا ہے، دوبارہ کوشش کریں!");
     }
@@ -322,10 +335,14 @@ export default function Footer() {
                 <h4 className="font-bold mb-2">ہمارا نیوزلیٹر سبسکرائب کریں</h4>
                 <div className="relative w-full">
                   <input
-                    placeholder="ای میل درج کریں"
-                    className="p-2 pr-4 px-2 w-[220px] rounded bg-white text-black  text-sm"
-                  />
+                value={email1}
+                onChange={(e) => setEmail1(e.target.value)}
+                placeholder="ای میل درج کریں"
+                className="p-2 pr-4 px-2 w-[220px] rounded bg-white text-black text-sm"
+              />
                   <button
+                                  onClick={() => handleSubscribe(email1, 1)}
+
                     className="absolute w-24 ltr:right-30 rtl:left-2 top-1/2 -translate-y-1/2 bg-[#39B54A] px-4 py-1 rounded text-white text-sm"
                   >
                     بھیجیں
@@ -411,11 +428,14 @@ export default function Footer() {
             <div className="mt-4">
               <h4 className="font-bold mb-2">ہمارا نیوزلیٹر سبسکرائب کریں</h4>
               <div className="relative w-full">
-                <input
-                  placeholder="ای میل درج کریں"
-                  className="p-2 pr-4 px-2 w-[220px] rounded bg-white text-black  text-sm"
-                />
+               <input
+                value={email2}
+                onChange={(e) => setEmail2(e.target.value)}
+                placeholder="ای میل درج کریں"
+                className="p-2 pr-4 px-2 w-[220px] rounded bg-white text-black text-sm"
+              />
                 <button
+                    onClick={() => handleSubscribe(email2, 2)}
                   className="absolute w-24 ltr:right-30 rtl:left-2 top-1/2 -translate-y-1/2 bg-[#72253e] px-4 py-1 rounded text-white text-sm"
                 >
                   بھیجیں

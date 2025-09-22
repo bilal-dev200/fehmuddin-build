@@ -138,12 +138,12 @@ export default function KhasoosiTahriren({ books = [], title }) {
   return (
     <div className="">
 <div
-  className={`w-95 pl-5 p-10 h-auto rounded-xl ${
+  className={`md:w-92 md:p-3 p-5 w-full h-auto rounded-xl ${
     title === "خصوصی تحریریں" ? "bg-[#F5F5F5]" : ""
   }`}
 >
         {/* Section Header */}
-        <h2 className="text-center text-3xl text-[#5D1F42] mb-6">
+        <h2 className="text-center mt-5 text-3xl text-[#5D1F42] mb-6">
           {title}
         </h2>
 

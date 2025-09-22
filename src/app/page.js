@@ -14,19 +14,19 @@ export default function Home() {
   const [loading, setLoading] = useState(false); // 👈 loader state
 
   useEffect(() => {
-        setLoading(true); // 👈 loader on
+    setLoading(true); // 👈 loader on
 
     categoriesApi
       .BooksFilterByTag()
       .then((res) => {
         console.log("Books Filter By Tag Response:", res.data);
         setData(res.data);
-                setLoading(false); // 👈 loader off
+        setLoading(false); // 👈 loader off
 
       })
       .catch((err) => {
         console.error("Error fetching books:", err);
-                setLoading(false); // 👈 loader off on error also
+        setLoading(false); // 👈 loader off on error also
 
       });
   }, []);
@@ -37,30 +37,57 @@ export default function Home() {
     "بزم ادب": KhasoosiTahriren,
     "جام صحت": KhasoosiTahriren,
     "چمکتے تارے": KhasoosiTahriren,
-   "سیر و تفریح": KhasoosiTahriren,
-   "فن پارے": KhasoosiTahriren,
+    "سیر و تفریح": KhasoosiTahriren,
+    "فن پارے": KhasoosiTahriren,
     "نئی تحریریں": NewTahririn,
     "حجاب و حیا": Hijab,
     "نئی سوچ نیا سفر": HomeCardLayout,
-    "قدرتی آفات":NewTahririn,
+    "قدرتی آفات": NewTahririn,
     // History: Hijab,
     // Science: NewTahririn,
     // Tech: TechPark,
   };
 
   const layoutMap = {
-    left: ["خصوصی تحریریں", "گلشن تبسم", "بزم ادب","جام صحت","چمکتے تارے","سیر و تفریح","فن پارے"],
+    left: ["خصوصی تحریریں", "گلشن تبسم", "بزم ادب", "جام صحت", "چمکتے تارے", "سیر و تفریح", "فن پارے"],
     right: ["نئی تحریریں", "حجاب و حیا", "نئی سوچ نیا سفر", "قدرتی آفات", "History", "Science", "Tech"], // ye keys right column mai
   };
 
   return (
-   
-     <div className="container mx-auto px-4 py-8 p-24">
+
+    <div className="container mx-auto px-4 py-8 p-24">
       {loading ? ( // 👈 loader show
         <Loader />
       ) : (
+        // <div className="flex flex-col lg:flex-row gap-4">
+        //   <div className="w-full lg:w-2/5">
+        //     {layoutMap.left.map((key, index) => {
+        //       const Component = componentMap[key];
+        //       return (
+        //         Component &&
+        //         data[key] && (
+        //           <Component key={index} books={data[key]} title={key} />
+        //         )
+        //       );
+        //     })}
+        //   </div>
+
+        //   <div className="w-full lg:w-3/5">
+        //     {layoutMap.right.map((key, index) => {
+        //       const Component = componentMap[key];
+        //       return (
+        //         Component &&
+        //         data[key] && (
+        //           <Component key={index} books={data[key]} title={key} />
+        //         )
+        //       );
+        //     })}
+        //     <TechPark />
+        //   </div>
+        // </div>
         <div className="flex flex-col lg:flex-row gap-4">
-          <div className="w-full lg:w-2/5">
+          {/* Left Column */}
+          <div className="w-full lg:w-2/5 order-2 lg:order-1">
             {layoutMap.left.map((key, index) => {
               const Component = componentMap[key];
               return (
@@ -70,9 +97,12 @@ export default function Home() {
                 )
               );
             })}
+              <div className="block md:hidden">
+            <TechPark />
+          </div>
           </div>
 
-          <div className="w-full lg:w-3/5">
+          <div className="w-full lg:w-3/5 order-1 lg:order-2">
             {layoutMap.right.map((key, index) => {
               const Component = componentMap[key];
               return (
@@ -82,10 +112,15 @@ export default function Home() {
                 )
               );
             })}
+            {/* <TechPark /> */}
+              <div className="hidden md:block">
             <TechPark />
           </div>
+          </div>
         </div>
+
       )}
+
     </div>
 
   );
