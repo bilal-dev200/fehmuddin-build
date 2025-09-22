@@ -248,29 +248,11 @@ const Page = () => {
 
   return (
     <div className=" p-4">
-      {/* Pass handler to UrduMonthSelector */}
       <UrduMonthSelector onFilterChange={handleFilterChange} />
 
-      {/* <div className="mt-10">
-        {Object.keys(yearWiseData).length > 0 ? (
-          Object.entries(yearWiseData)
-            .reverse()
-            .map(([year, books], yearIndex) => (
-              <section key={year} className="mb-10">
-                {yearIndex % 2 === 0 ? (
-                  <CountrySection sub={{ name: year, books: books ?? [] }} />
-                ) : (
-                  <DawatEFikrSwiper sub={{ name: year, books: books ?? [] }} />
-                )}
-              </section>
-            ))
-        ) : (
-          <p className="text-center">No year found</p>
-        )}
-      </div> */}
       
       <div className="mt-10">
-        {loading ? ( // 👈 loader show
+        {loading ? (
           <Loader />
         ) : Object.keys(yearWiseData).length > 0 ? (
           Object.entries(yearWiseData)

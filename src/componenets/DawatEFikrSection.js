@@ -67,18 +67,14 @@ const DawatEFikrSwiper = ({ sub }) => {
       {/* Title and Arrows */}
       <div className="flex items-center justify-between mb-4">
         <div className="w-full flex justify-center relative">
-          {/* <div className="bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white text-lg md:text-2xl font-bold px-10 py-2 rounded-full w-[200px] text-center">
-            {sub.name}
-          </div> */}
+
           <div
             className={`bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white font-bold px-10 py-2 rounded-full w-[200px] text-center 
     ${!isNaN(Number(sub.name)) ? `${archivoBlack.className} text-[24px]` : "text-[24px] md:text-2xl font-urdu"}`}
           >
             {sub.name}
           </div>
-          {/* Custom Arrows */}
           <div className="absolute -right-4 md:right-0 top-1/2 -translate-y-1/2 flex gap-1">
-            {/* Left = Next */}
             <button
               onClick={() => swiperRef.current?.slideNext()}
               className="border border-[#72253e] text-[#72253e] hover:bg-[#7a2f5a] hover:text-white w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center"
@@ -125,7 +121,6 @@ const DawatEFikrSwiper = ({ sub }) => {
           768: { slidesPerView: 3.2 },
           1024: { slidesPerView: 6 },
         }}
-        className="w-full"
       >
         {cards.map((card, index) => (
           <SwiperSlide key={index} className="  ">
