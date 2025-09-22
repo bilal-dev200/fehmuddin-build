@@ -244,11 +244,11 @@ const CountrySection = ({ sub }) => {
   // for (let i = 0; i < cards.length; i += 8) {
   //   groupedCards.push(cards.slice(i, i + 8));
   // }
-// const groupSize = typeof window !== "undefined" && window.innerWidth < 768 ? 4 : 8;
-// for (let i = 0; i < cards.length; i += groupSize) {
-//   groupedCards.push(cards.slice(i, i + groupSize));
-// }
-const groupedCards = useMemo(() => {
+  // const groupSize = typeof window !== "undefined" && window.innerWidth < 768 ? 4 : 8;
+  // for (let i = 0; i < cards.length; i += groupSize) {
+  //   groupedCards.push(cards.slice(i, i + groupSize));
+  // }
+  const groupedCards = useMemo(() => {
     const size =
       typeof window !== "undefined" && window.innerWidth < 768 ? 4 : 8; // 4 cards for mobile, 8 for desktop
     const groups = [];
@@ -340,7 +340,7 @@ const groupedCards = useMemo(() => {
           setProgress(Math.min(percent, 100));
         }}
         breakpoints={{
-              320: { slidesPerView: 1 },   // mobile → 1 slide (andar 2x2 = 4 cards)
+          320: { slidesPerView: 1 },   // mobile → 1 slide (andar 2x2 = 4 cards)
           640: { slidesPerView: 1.1 },
           768: { slidesPerView: 1 },
           1024: { slidesPerView: 1 },
@@ -382,41 +382,41 @@ const groupedCards = useMemo(() => {
           //   </div>
           // </SwiperSlide>
           <SwiperSlide key={index}>
- <div
-        dir="rtl"
-        className="grid 
+            <div
+              dir="rtl"
+              className="grid 
           grid-cols-2 gap-4       /* default: 2 cols (mobile) */
           sm:grid-cols-2 sm:gap-5 /* tablet bhi 2 cols */
           md:grid-cols-4 md:gap-6 /* desktop: 4 cols */
         "
-      >              {group.map((card, i) => (
-                <a
-                  key={i}
-                  href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block"
-                >
-                  <div className="bg-white rounded-xl mt-2 mb-4 shadow hover:shadow-md transition duration-200 flex items-center px-3 py-3 gap-3">
-                    {/* Image left side */}
-                    <div className="w-[70px] h-[70px] md:w-[80px] md:h-[80px] flex-shrink-0">
-                      <img
-                        src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
-                        alt={card.name}
-                        className="w-full h-full object-cover rounded-md"
-                      />
-                    </div>
-
-                    {/* Content right side */}
-                    <div dir="rtl" className="text-right flex-1">
-                      <h4 className="font-bold text-[15px] md:text-[16px] mb-1">
-                        {card.name}
-                      </h4>
-                      <p className="text-sm line-clamp-2">{card.description}</p>
-                    </div>
+            >              {group.map((card, i) => (
+              <a
+                key={i}
+                href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                <div className="bg-white rounded-xl mt-2 mb-4 shadow hover:shadow-md transition duration-200 flex items-center px-3 py-3 gap-3">
+                  {/* Image left side */}
+                  <div className="w-[70px] h-[70px] md:w-[80px] md:h-[80px] flex-shrink-0">
+                    <img
+                      src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
+                      alt={card.name}
+                      className="w-full h-full object-cover rounded-md"
+                    />
                   </div>
-                </a>
-              ))}
+
+                  {/* Content right side */}
+                  <div dir="rtl" className="text-right flex-1">
+                    <h4 className="font-bold text-[15px] md:text-[16px] mb-1">
+                      {card.name}
+                    </h4>
+                    <p className="text-sm line-clamp-2">{card.description}</p>
+                  </div>
+                </div>
+              </a>
+            ))}
             </div>
           </SwiperSlide>
 
