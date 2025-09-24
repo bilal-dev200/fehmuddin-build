@@ -138,7 +138,7 @@ const years = Array.from({ length: 20 }, (_, i) => currentYear - i);
         </span>
       </div>
 
-      <div dir="rtl" className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 justify-items-center w-full">
+      <div dir="rtl" className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 justify-items-center w-full">
         {months.map((month) => (
           <button
             key={month}
