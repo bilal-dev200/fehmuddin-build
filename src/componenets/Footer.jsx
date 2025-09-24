@@ -224,23 +224,35 @@ import YouTubeIcon from "@mui/icons-material/YouTube";
 import { useEffect, useState } from "react";
 import { categoriesApi } from "@/lib/api/category";
 import { toast } from "react-toastify";
+import useContactStore from "@/lib/store/useContactStore";
 
 export default function Footer() {
   // const [email, setEmail] = useState("");
   const [socialLinks, setSocialLinks] = useState([]);
   const [email1, setEmail1] = useState("");
+  // const [contactInfo, setContactInfo] = useState(null);
   const [email2, setEmail2] = useState("");
+    const { contactInfo, fetchContactInfo } = useContactStore();
+
   useEffect(() => {
     const fetchLinks = async () => {
       try {
         const res = await categoriesApi.Sociallinks();
         setSocialLinks(res.data || []);
+         const contactRes = await categoriesApi.ContactInfo(); 
+        setContactInfo(contactRes.data);
       } catch (err) {
         console.error("Error fetching social links:", err);
       }
     };
     fetchLinks();
   }, []);
+    useEffect(() => {
+    if (!contactInfo) fetchContactInfo();
+  }, [contactInfo, fetchContactInfo]);
+
+  if (!contactInfo) return null;
+
   const baitussalamLinks = socialLinks.filter(link =>
     link.platform.toLowerCase().startsWith("baitussalam")
   );
@@ -303,14 +315,14 @@ export default function Footer() {
               <div>
                 <h4 className="font-bold text-[16px] mt-4 mb-4">فوری رابطہ</h4>
                 <p className="text-[16px]">
-                  <span className="font-semibold">ای میل:</span> info@baitussalam.org
+                  <span className="font-semibold">ای میل:</span> {contactInfo.email1}
                 </p>
                 <p className="text-[16px]">
-                  <span className="font-semibold">رابطہ نمبر:</span> +92-21-111-298-111
+                  <span className="font-semibold">رابطہ نمبر:</span> {contactInfo.phone1}
                 </p>
                 <p className="text-[16px]">
-                  <span className="font-semibold">پتہ:</span> خیابانِ جامی، فیز IV، ڈی ایچ اے کراچی
-                </p>
+                  <span className="font-semibold">پتہ:</span> {contactInfo.address1}
+                  </p>
               </div>
             </div>
 
@@ -432,13 +444,13 @@ export default function Footer() {
           <div className="text-sm w-full mt-5 md:w-auto">
             <h4 className="font-bold mb-2">فوری رابطہ</h4>
             <p>
-              <span className="font-semibold">ای میل:</span> info@baitussalam.org
+              <span className="font-semibold">ای میل:</span>  {contactInfo.email2}
             </p>
             <p>
-              <span className="font-semibold">رابطہ نمبر:</span> +92-21-111-298-111
+              <span className="font-semibold">رابطہ نمبر:</span> {contactInfo.phone2}
             </p>
             <p>
-              <span className="font-semibold">پتہ:</span> خیابانِ جامی، فیز IV، ڈی ایچ اے کراچی
+              <span className="font-semibold">پتہ:</span> {contactInfo.address2}
             </p>
 
             {/* <div className="mt-4">

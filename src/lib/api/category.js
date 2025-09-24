@@ -34,6 +34,10 @@ return axiosClient.get(`books/filter-by-tag`)
     }
     return axiosClient.get(`/books/filter`); // default
   },
+
+  contactInfo:()=>{
+    return axiosClient.get(`/settings/get`)
+  }
 };
 
 

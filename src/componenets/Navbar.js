@@ -2,6 +2,8 @@
 
 import { FaHome } from "react-icons/fa";
 import Link from "next/link";
+import { HiMenu, HiX } from "react-icons/hi"; // hamburger & close icon
+
 import { useEffect, useState } from "react";
 import { categoriesApi } from "@/lib/api/category";
 import { usePathname } from "next/navigation";
@@ -11,24 +13,10 @@ const Navbar = () => {
   const [navItems, setNavItems] = useState([]);
   const pathname = usePathname();
   const decodedPath = decodeURIComponent(pathname);
+  const [isOpen, setIsOpen] = useState(false); // ✅ sidebar state
 
   const { categories, fetchCategories } = useCategoryStore();
 
-  // useEffect(() => {
-  //   categoriesApi.getCategories().then((res) => {
-  //     if (res?.data) {
-  //       const formatted = res.data
-  //         .map((cat) => ({
-  //           name: cat.name,
-  //           id: cat.id,
-  //           href: `/${cat.slug}`,
-  //         }))
-  //         .reverse();
-
-  //       setNavItems([{ id: 18, name: "ای میگزین", href: "/magazine" }, ...formatted]);
-  //       }
-  //   });
-  // }, []);
 
   useEffect(() => {
     fetchCategories(); // ✅ store se call
@@ -44,50 +32,22 @@ const Navbar = () => {
   }, [pathname, navItems]);
   const handleCategoryClick = (id) => {
     console.log("Selected Category ID:", id);
+    setIsOpen(false);
   };
 
 
   return (
 
-    // <div className="bg-[#72253e] text-white px-2 md:px-4 py-3 flex flex-col md:flex-row justify-between items-center rtl text-[18px] gap-3">
-    //   <div className="flex flex-wrap justify-center md:justify-start rtl divide-x divide-white/60 text-center space-x-reverse">
-    //     {navItems.map((item, idx) => {
-    //       const isActive = decodedPath === item.href; // 👈 check current tab
-    //       return (
-    //         <Link
-    //           onClick={() => handleCategoryClick(item.id)}
-    //           key={idx}
-    //           href={`${item.href}?id=${item.id}`}
-    //         >
-
-    //           <span
-    //             className={`px-2 md:px-3 cursor-pointer inline-block transition-colors ${isActive
-    //               ? "border-b-2 border-yellow-300 text-yellow-300" // ✅ custom bottom border
-    //               : "hover:border-b-2 hover:border-yellow-300"
-    //               }`}
-    //           >
-    //             {item.name}
-    //           </span>
-    //         </Link>
-    //       );
-    //     })}
-    //   </div>
-
-    //   <Link href="/">
-    //     <div className="relative flex items-center gap-1 md:gap-2 px-2 cursor-pointer">
-    //       <span className="text-[20px]">ہوم پیج</span>
-    //       <FaHome className="text-lg md:text-xl" />
-
-    //       {pathname === "/" && (
-    //         <span className="absolute left-0 top-[38px] right-0 -bottom-1 mx-auto h-[3px]  w-full bg-[#1CAAF6] rounded-full"></span>
-    //       )}
-    //     </div>
-    //   </Link>
-
-    // </div>
+   
     <div className="bg-[#72253e] text-white px-2 md:px-4 py-3 flex flex-col md:flex-row justify-between items-center rtl text-[18px] gap-3">
       {/* Nav Items */}
-      <div className="flex flex-wrap justify-center md:justify-start rtl divide-x divide-white/60 text-center space-x-reverse">
+      <button
+        className="md:hidden text-3xl"
+        onClick={() => setIsOpen(true)}
+      >
+        <HiMenu />
+      </button>
+<div className="hidden md:flex flex-wrap justify-center md:justify-start rtl divide-x divide-white/60 text-center space-x-reverse">
         {categories.map((item, idx) => {
           const isActive = decodedPath === item.href;
           return (
@@ -118,6 +78,56 @@ const Navbar = () => {
           )}
         </div>
       </Link>
+      {/* ✅ Mobile Sidebar Drawer */}
+{isOpen && (
+  <div className="fixed inset-0 z-50 flex md:hidden">
+    {/* Overlay */}
+    <div
+      className="absolute inset-0 bg-black/50"
+      onClick={() => setIsOpen(false)}
+    ></div>
+
+    {/* Sidebar Content */}
+    <div className="relative bg-[#72253e] w-64 p-5 space-y-6 text-white animate-slide-in">
+      {/* Close button */}
+      <button
+        className="absolute top-3 right-3 text-3xl"
+        onClick={() => setIsOpen(false)}
+      >
+        <HiX />
+      </button>
+
+      {/* Home link */}
+      <Link
+        href="/"
+        onClick={() => setIsOpen(false)}
+        className={`block text-lg ${
+          pathname === "/" ? "text-[#1CAAF6]" : ""
+        }`}
+      >
+        ہوم پیج
+      </Link>
+
+      {/* Categories */}
+      {categories.map((item) => {
+        const isActive = decodedPath === item.href;
+        return (
+          <Link
+            key={item.id}
+            href={`${item.href}?slug=${item.slug}`}
+            onClick={() => handleCategoryClick(item.id)}
+            className={`block text-lg ${
+              isActive ? "text-[#1CAAF6]" : ""
+            }`}
+          >
+            {item.name}
+          </Link>
+        );
+      })}
+    </div>
+  </div>
+)}
+
     </div>
 
   );
@@ -168,13 +178,13 @@ export default function PageWithNavbarAndBanner() {
       <img
         src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[1]?.url}`}
         alt={banners[1]?.title || "Banner 1"}
-        className="rounded-[24PX] w-full md:w-2/3 h-[400px] object-contain cursor-pointer"
+        className="rounded-[24PX] w-full md:w-2/3  h-[400px] object-cover cursor-pointer"
       />
       {banners[1] && (
         <img
           src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[0]?.url}`}
           alt={banners[0]?.title || "Banner 2"}
-          className="rounded-[24PX] w-full md:w-1/3 h-[400px] object-contain cursor-pointer"
+          className="rounded-[24PX] w-full md:w-1/3 h-[400px] object-cover cursor-pointer"
         />
       )}
     </>
