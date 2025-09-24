@@ -97,12 +97,14 @@ export default function Home() {
                 )
               );
             })}
-              <div className="block md:hidden">
+              <div className="lg:hidden">
             <TechPark />
           </div>
           </div>
 
-          <div className="w-full lg:w-3/5 order-1 lg:order-2">
+          <div className="  order-1 lg:order-2">
+    <div className="lg:w-[800px] lg:ml-20">
+
             {layoutMap.right.map((key, index) => {
               const Component = componentMap[key];
               return (
@@ -110,10 +112,11 @@ export default function Home() {
                 data[key] && (
                   <Component key={index} books={data[key]} title={key} />
                 )
-              );
+              );  
             })}
+            </div>
             {/* <TechPark /> */}
-              <div className="hidden md:block">
+              <div className="md:hidden w-full  lg:block lg:w-full">
             <TechPark />
           </div>
           </div>

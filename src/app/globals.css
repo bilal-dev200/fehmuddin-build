@@ -37,3 +37,12 @@ body {
 .font-alumni {
   font-family: 'Alumni Sans SC', sans-serif;
 }
+/* global.css ya styles.css */
+.Toastify__close-button {
+  color: #fff !important;     /* White color */
+  opacity: 1 !important;      /* Full visible */
+}
+
+.Toastify__close-button > svg {
+  stroke: #fff !important;    /* Agar icon stroke use karta hai */
+}

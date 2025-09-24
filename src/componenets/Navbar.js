@@ -30,7 +30,7 @@ const Navbar = () => {
   //   });
   // }, []);
 
-useEffect(() => {
+  useEffect(() => {
     fetchCategories(); // ✅ store se call
   }, [fetchCategories]);
 
@@ -94,7 +94,7 @@ useEffect(() => {
             <Link
               onClick={() => handleCategoryClick(item.id)}
               key={idx}
-  href={`${item.href}?slug=${item.slug}`}   // ✅ ab slug use karenge
+              href={`${item.href}?slug=${item.slug}`}   // ✅ ab slug use karenge
             >
               <span className="relative px-2 md:px-3 cursor-pointer inline-block">
                 {item.name}
@@ -162,37 +162,38 @@ export default function PageWithNavbarAndBanner() {
           className="rounded-lg w-full md:w-1/3 cursor-pointer"
         />
       </div> */}
-      <div className=" container mx-auto flex flex-col md:flex-row gap-4 mt-6 md:mt-8 px-4">
-        {banners.length > 0 ? (
-          <>
-            <img
-              src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[1]?.url}`}
-              alt={banners[1]?.title || "Banner 1"}
-              className="rounded-lg w-full md:w-2/3 cursor-pointer"
-            />
-            {banners[1] && (
-              <img
-                src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[0]?.url}`}
-                alt={banners[0]?.title || "Banner 2"}
-                className="rounded-lg w-full md:w-1/3 cursor-pointer"
-              />
-            )}
-          </>
-        ) : (
-          <>
-            <img
-              src="/Rectangle 205.png"
-              alt="Banner 1"
-              className="rounded-lg w-full md:w-2/3 cursor-pointer"
-            />
-            <img
-              src="/Rectangle 204.png"
-              alt="Banner 2"
-              className="rounded-lg w-full md:w-1/3 cursor-pointer"
-            />
-          </>
-        )}
-      </div>
+     <div className="container mx-auto flex flex-col md:flex-row gap-4 mt-6 md:mt-8 px-4">
+  {banners.length > 0 ? (
+    <>
+      <img
+        src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[1]?.url}`}
+        alt={banners[1]?.title || "Banner 1"}
+        className="rounded-[24PX] w-full md:w-2/3 h-[400px] object-contain cursor-pointer"
+      />
+      {banners[1] && (
+        <img
+          src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[0]?.url}`}
+          alt={banners[0]?.title || "Banner 2"}
+          className="rounded-[24PX] w-full md:w-1/3 h-[400px] object-contain cursor-pointer"
+        />
+      )}
+    </>
+  ) : (
+    <>
+      <img
+        src="/Rectangle 205.png"
+        alt="Banner 1"
+        className="rounded-[24PX] w-full md:w-2/3 h-[400px] object-cover cursor-pointer"
+      />
+      <img
+        src="/Rectangle 204.png"
+        alt="Banner 2"
+        className="rounded-[24PX] w-full md:w-1/3 h-[400px] object-cover cursor-pointer"
+      />
+    </>
+  )}
+</div>
+
     </div>
   );
 }

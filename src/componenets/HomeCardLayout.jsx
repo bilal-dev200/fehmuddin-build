@@ -5,12 +5,13 @@ const HomeCardLayout = ({ books = [], title }) => {
     return (
         <div className="">
             {/* Section Header */}
-            <div className="flex justify-end  sm:-mr-10 md:mr-25 lg:-mr-3">
-
-                <h2 className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] text-white px-18 py-3 rounded-l-full text-2xl font-bold inline-block whitespace-nowrap">
-                    {title}   {/* 👈 API ki key show hogi */}
+            <div className="flex w-full justify-end sm:-mr-10 md:mr-25 lg:-mr-3">
+                <h2 className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] text-white
+                 px-18 py-3 rounded-l-full text-2xl font-bold inline-block whitespace-nowrap">
+                    {title}
                 </h2>
             </div>
+
 
             {/* Cards */}
             <div dir="rtl" className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">

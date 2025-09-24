@@ -68,20 +68,28 @@
 import { useState } from "react";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { Alumni_Sans_SC } from "next/font/google";
+import dayjs from "dayjs";
 
 const alumniSans = Alumni_Sans_SC({
   subsets: ["latin"],
   weight: ["400", "600"],
 });
 export default function UrduMonthSelector({ onFilterChange }) {
-  const years = [2023, 2024, 2025, 2026];
-  const [selectedYear, setSelectedYear] = useState(2025);
-  const [selectedMonth, setSelectedMonth] = useState("اگست");
-
-  const months = [
+   const months = [
     "جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون",
     "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"
   ];
+  // const years = [2023, 2024, 2025, 2026];
+  const [selectedYear, setSelectedYear] = useState(2025);
+  // const [selectedMonth, setSelectedMonth] = useState("اگست");
+  const currentMonthIndex = new Date().getMonth(); // 0 = Jan, 7 = Aug
+  const currentMonth = months[currentMonthIndex];
+  const [selectedMonth, setSelectedMonth] = useState();
+
+  const currentYear = dayjs().year();
+const years = Array.from({ length: 20 }, (_, i) => currentYear - i);
+
+ 
 
   // month ka index bhejna hoga (1-12)
   const monthIndex = (month) => months.indexOf(month) + 1;
@@ -99,7 +107,7 @@ export default function UrduMonthSelector({ onFilterChange }) {
 
   return (
     <div className="flex flex-col gap-4 items-end mt-10 w-full">
-   <div className="relative inline-block md:-ml-10">
+   {/* <div className="relative inline-block md:-ml-10">
   <select
     className={`appearance-none text-4xl ${alumniSans.className}  px-10 py-2 pr-14 -ml0 rounded-full bg-[#8E2C62] text-white`}
     value={selectedYear}
@@ -110,14 +118,26 @@ export default function UrduMonthSelector({ onFilterChange }) {
     ))}
   </select>
 
-  {/* Custom Dropdown Icon */}
   <span className="absolute font-alumni inset-y-1 right-3 mt-1 text-white flex items-center pointer-events-none">
     <RiArrowDropDownLine size={40}/>
   </span>
-</div>
+</div> */}
 
+ <div className="relative inline-block md:-ml-10">
+        <select
+          className={`appearance-none text-4xl ${alumniSans.className}  px-10 py-2 pr-14 rounded-full bg-[#8E2C62] text-white`}
+          value={selectedYear}
+          onChange={handleYearChange}
+        >
+          {years.map((year) => (
+            <option key={year} value={year}>{year}</option>
+          ))}
+        </select>
+        <span className="absolute inset-y-1 right-3 mt-1 text-white flex items-center pointer-events-none">
+          <RiArrowDropDownLine size={40}/>
+        </span>
+      </div>
 
-      {/* Months Buttons */}
       <div dir="rtl" className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 justify-items-center w-full">
         {months.map((month) => (
           <button

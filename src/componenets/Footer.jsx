@@ -223,6 +223,7 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { useEffect, useState } from "react";
 import { categoriesApi } from "@/lib/api/category";
+import { toast } from "react-toastify";
 
 export default function Footer() {
   // const [email, setEmail] = useState("");
@@ -240,29 +241,40 @@ export default function Footer() {
     };
     fetchLinks();
   }, []);
+  const baitussalamLinks = socialLinks.filter(link =>
+    link.platform.toLowerCase().startsWith("baitussalam")
+  );
+  const fehmeddinLinks = socialLinks.filter(link =>
+    link.platform.toLowerCase().startsWith("fehmeddin")
+  );
 
-  // const handleSubscribe = async () => {
-  //   try {
-  //     const payload = email ? { email } : undefined;
-  //     const res = await categoriesApi.subcribers(payload);
-  //     alert("آپ کا سبسکرپشن کامیاب رہا۔ شکریہ!");
-  //     setEmail("");
-  //   } catch (err) {
-  //     alert("کچھ مسئلہ آ گیا ہے، دوبارہ کوشش کریں!");
-  //   }
-  // };
   const handleSubscribe = async (email, type) => {
     try {
-      if (!email) return alert("ای میل درج کریں");
-      const payload = { email, type }; // <-- type bheja
+      // ✅ اگر ای میل خالی ہو تو اردو میں ایرر شو کریں اور باقی کوڈ نہ چلے
+      if (!email) {
+        toast.error("براہ کرم اپنا ای میل درج کریں", {
+          style: { background: "#72253e", color: "#fff" },
+        });
+        return; // آگے نہ جائے
+      }
+
+      const payload = { email, type }; // type بھیجا
       await categoriesApi.subcribers(payload);
-      alert("آپ کا سبسکرپشن کامیاب رہا۔ شکریہ!");
+
+      toast.success("آپ کا سبسکرپشن کامیاب رہا۔ شکریہ!", {
+        style: { background: "#72253e", color: "#fff" },
+      });
+
       if (type === 1) setEmail1("");
       if (type === 2) setEmail2("");
+
     } catch (err) {
-      alert("کچھ مسئلہ آ گیا ہے، دوبارہ کوشش کریں!");
+      toast.error("کچھ مسئلہ آ گیا ہے، دوبارہ کوشش کریں!", {
+        style: { background: "#72253e", color: "#fff" },
+      });
     }
   };
+
 
   return (
     <div>
@@ -306,10 +318,15 @@ export default function Footer() {
               <div>
                 <h4 className="font-bold mb-2">ہم سے جُڑیں</h4>
                 <div className="flex gap-3">
-                  <FacebookIcon style={{ fontSize: 15 }} />
-                  <YouTubeIcon style={{ fontSize: 15 }} />
-                  <XIcon style={{ fontSize: 15 }} />
-                  <WhatsAppIcon style={{ fontSize: 15 }} />
+                  {baitussalamLinks.map((item) => (
+                    <a key={item.id} href={item.url} target="_blank">
+                      <img
+                        src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${item.logo}`}
+                        alt={item.platform}
+                        className="w-5 h-5"
+                      />
+                    </a>
+                  ))}
                 </div>
               </div>
 
@@ -333,22 +350,25 @@ export default function Footer() {
               </div> */}
               <div className="mt-4">
                 <h4 className="font-bold mb-2">ہمارا نیوزلیٹر سبسکرائب کریں</h4>
-                <div className="relative w-full">
-                  <input
-                value={email1}
-                onChange={(e) => setEmail1(e.target.value)}
-                placeholder="ای میل درج کریں"
-                className="p-2 pr-4 px-2 w-[220px] rounded bg-white text-black text-sm"
-              />
-                  <button
-                                  onClick={() => handleSubscribe(email1, 1)}
 
-                    className="absolute w-24 ltr:right-30 rtl:left-2 top-1/2 -translate-y-1/2 bg-[#39B54A] px-4 py-1 rounded text-white text-sm"
+                {/* ✅ Wrapper relative so button overlap kare */}
+                <div className="relative w-full max-w-md" dir="ltr">
+                  <input
+                    value={email1}
+                    onChange={(e) => setEmail1(e.target.value)}
+                    placeholder="Enter your email"
+                    className="w-full p-3 pr-24 rounded bg-white text-black text-sm"
+                  />
+                  <button
+                    onClick={() => handleSubscribe(email1, 1)}
+                    className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#39B54A] px-4 py-2 rounded text-white text-sm"
                   >
                     بھیجیں
                   </button>
                 </div>
               </div>
+
+
             </div>
           </div>
 
@@ -363,7 +383,7 @@ export default function Footer() {
 
             <h4 className="font-bold mb-2">ہم سے جُڑیں</h4>
             <div className="flex gap-3">
-              {socialLinks.length > 0 ? (
+              {/* {socialLinks.length > 0 ? (
                 socialLinks.map((item, index) => (
                   <a
                     key={index}
@@ -384,7 +404,16 @@ export default function Footer() {
                 ))
               ) : (
                 <span className="text-xs">کوئی لنک موجود نہیں</span>
-              )}
+              )} */}
+              {fehmeddinLinks.map((item) => (
+                <a key={item.id} href={item.url} target="_blank">
+                  <img
+                    src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${item.logo}`}
+                    alt={item.platform}
+                    className="w-5 h-5"
+                  />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -427,16 +456,18 @@ export default function Footer() {
             </div> */}
             <div className="mt-4">
               <h4 className="font-bold mb-2">ہمارا نیوزلیٹر سبسکرائب کریں</h4>
-              <div className="relative w-full">
-               <input
-                value={email2}
-                onChange={(e) => setEmail2(e.target.value)}
-                placeholder="ای میل درج کریں"
-                className="p-2 pr-4 px-2 w-[220px] rounded bg-white text-black text-sm"
-              />
+
+              {/* ✅ English layout with button inside */}
+              <div className="relative w-full max-w-md" dir="ltr">
+                <input
+                  value={email2}
+                  onChange={(e) => setEmail2(e.target.value)}
+                  placeholder="Enter your email"
+                  className="w-full p-3 pr-24 rounded bg-white text-black text-sm"
+                />
                 <button
-                    onClick={() => handleSubscribe(email2, 2)}
-                  className="absolute w-24 ltr:right-30 rtl:left-2 top-1/2 -translate-y-1/2 bg-[#72253e] px-4 py-1 rounded text-white text-sm"
+                  onClick={() => handleSubscribe(email2, 2)}
+                  className="absolute right-1 top-1/2 -translate-y-1/2 bg-[#72253e] px-4 py-2 rounded text-white text-sm"
                 >
                   بھیجیں
                 </button>
