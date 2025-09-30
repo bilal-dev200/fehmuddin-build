@@ -53,10 +53,10 @@ export default function haner() {
       </div>
 
       {/* Cards */}
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 -ml-20 gap-10">
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 md:-ml-20 gap-10">
         {posts.map((post, i) => (
           <div key={i} className=" flex flex-col items-center text-right">
-            <div className="w-[200px] h-[250px] rounded-xl shadow w-[150px] flex flex-col">
+            <div className="w-full h-[250px] rounded-xl shadow md:w-[150px] flex flex-col">
               {/* Image */}
               <img
                 src={post.img}

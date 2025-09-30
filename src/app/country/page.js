@@ -1,5 +1,5 @@
 
-import CountrySection from "@/src/componenets/CountrySection";
+import CountrySection from "@/componenets/CountrySection";
 
 export const metadata = {
   title: "ملک و ملت",

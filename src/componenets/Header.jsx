@@ -1,11 +1,14 @@
 "use client";
 
+import useContactStore from "@/lib/store/useContactStore";
 import { useEffect, useState } from "react";
 import { FaRegCalendarAlt } from "react-icons/fa";
 
 
 export default function Header() {
   const [gregorianDate, setGregorianDate] = useState("");
+    const { contactInfo, fetchContactInfo } = useContactStore();
+
 
   const urduMonths = [
     "جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون",
@@ -57,6 +60,10 @@ export default function Header() {
 
     setGregorianDate(`${hDate}، ${gDate}`);
   }, []);
+ useEffect(() => {
+    // صرف پہلی بار API کال
+    if (!contactInfo) fetchContactInfo();
+  }, [contactInfo, fetchContactInfo]);
 
   return (
     <div className="w-full">
@@ -66,20 +73,23 @@ export default function Header() {
           <p className="text-[20px] mt-2 mb-1">
             زیر سرپرستی: حضرت مولانا عبد الرحمن حفظہ اللہ
           </p>
-          
-  <p className="text-[16px] flex items-center justify-end gap-2" dir="rtl">
-    <FaRegCalendarAlt className="text-white text-[16px]" />
-    {gregorianDate}
-  </p>
+
+          <p className="text-[16px] flex items-center justify-end gap-2" dir="rtl">
+            <FaRegCalendarAlt className="text-white text-[16px]" />
+            {gregorianDate}
+          </p>
         </div>
 
         <div className="text-center md:text-right">
+           {contactInfo?.logo && (
           <img
-            src="/Logo 1.png"
+          src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${contactInfo.logo}`}
             alt="Logo"
             className="md:h-14 mt-2 object-contain mx-auto md:mx-0"
           />
+            )}
         </div>
+        
       </div>
     </div>
   );
