@@ -75,7 +75,7 @@ export default function Hijab({ books = [], title }) {
       {/* Section Header */}
       <div className="flex w-full justify-end sm:-mr-10 md:mr-25 lg:-mr-3">
         <h2 className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] text-white
-                 px-18 py-3 rounded-l-full text-2xl font-bold inline-block whitespace-nowrap">
+                 px-18 py-3 rounded-l-full text- mr-5 font-bold inline-block whitespace-nowrap">
           {title}
         </h2>
       </div>
@@ -84,7 +84,7 @@ export default function Hijab({ books = [], title }) {
       {/* Cards */}
       <div
         dir="rtl"
-        className="w-auto mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:w-full md:w-[790px] md:px-10 lg:p-0 lg:grid-cols-3 
+        className="w-auto mt-6  grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:w-full md:w-[790px] md:px-10 lg:p-0 lg:grid-cols-3 
   gap-x-14 -gap-y-3
     [@media(min-width:1026px)_and_(max-width:1279px)]:grid-cols-2 
 
@@ -95,9 +95,9 @@ export default function Hijab({ books = [], title }) {
             key={i}
             href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
             dir="ltr"
-            className="bg-white shadow-xl rounded-xl mt-4 w-full mb-6 md:w-[250px] transition duration-200 flex flex-row items-center justify-between px-3 py-2"
+            className="bg-white shadow-xl rounded-xl mt-4 mr-4 w-full mb-6 md:w-[250px] transition duration-200 flex flex-row items-center justify-between px-3 py-2"
           >
-            <div className="w-[80px] h-[92px] flex-shrink-0 ml-2 order-2">
+            <div className="w-[80px] h-[92px] flex-shrink-0 ml-2  order-2">
               <img
                 src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
                 alt={post.title}

@@ -49,11 +49,11 @@ export default function NewTahririn({ books = [], title }) {
   // ];
 
   return (
-    <div className="mt-5">
+    <div className="mt-5 ">
       {/* Section Header */}
-      <div className="flex w-full justify-end sm:-mr-10 md:mr-25 lg:-mr-3">
+      <div className="flex w-full justify-end  ">
         <h2 className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] text-white
-                 px-18 py-3 rounded-l-full text-2xl font-bold inline-block whitespace-nowrap">
+                    px-18 py-3 rounded-l-full text-lg sm:text-2xl mr-2 sm:mr-5 font-bold inline-block whitespace-nowrap">
           {title}
         </h2>
       </div>
