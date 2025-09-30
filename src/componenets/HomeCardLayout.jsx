@@ -18,12 +18,12 @@ const HomeCardLayout = ({ books = [], title }) => {
                 {books.map((post, i) => (
                     <a href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
                         key={i} className="flex flex-col items-center text-right">
-                        <div className="w-full p-1 h-[280px] rounded-xl shadow-xl flex flex-col">
+                        <div className="w-full p-1 h-[388px]  rounded-xl shadow-xl flex flex-col">
                             {/* Image */}
                             <img
                                 src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
                                 alt={post.title}
-                                className="rounded-[10px] h-40 w-full object-cover"
+                                className="rounded-[10px] h-[260px] w-[198px] object-cover"
                             />
 
                             {/* Text Content */}
