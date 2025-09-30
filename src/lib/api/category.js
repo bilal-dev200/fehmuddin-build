@@ -22,9 +22,14 @@ subCategories:()=>{
 Banner:()=>{
     return axiosClient.get(`/gallery/list`)
 },
-BooksFilterByTag:()=>{
-return axiosClient.get(`books/filter-by-tag`)
+BooksFilterByTag: (limit) => {
+  return axiosClient.get(`books/filter-by-tag`, {
+    params: {
+      limit: limit,  // backend me ?limit=10 jayega
+    },
+  });
 },
+
 // yearWise:()=>{
 //     return axiosClient.get(`/books/filter`)
 // }

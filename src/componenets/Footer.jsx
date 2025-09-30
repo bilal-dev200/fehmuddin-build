@@ -239,8 +239,8 @@ export default function Footer() {
       try {
         const res = await categoriesApi.Sociallinks();
         setSocialLinks(res.data || []);
-         const contactRes = await categoriesApi.ContactInfo(); 
-        setContactInfo(contactRes.data);
+         const contactRes = await categoriesApi.contactInfo; 
+        fetchContactInfo(contactRes.data);
       } catch (err) {
         console.error("Error fetching social links:", err);
       }

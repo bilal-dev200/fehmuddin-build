@@ -114,24 +114,37 @@
 "use client";
 import { useState } from "react";
 
-
 export default function KhasoosiTahriren({ books = [], title }) {
-  // default sirf 2 books show hongi
+  // Default visible count depending on title
   const [visibleCount, setVisibleCount] = useState(
-    title === "خصوصی تحریریں" ? books.length : 2
+    title === "خصوصی تحریریں"
+      ? 15
+      : title === "سیر و تفریح"
+      ? 1
+      : title === "چمکتے تارے"
+      ? 5
+      : title === "گلشن تبسم"
+      ? 3
+      : 2
   );
 
-  // click par sari books show kar dena
-  const handleSeeMore = () => {
-    setVisibleCount(books.length);
-  };
   const handleToggle = () => {
     if (visibleCount < books.length) {
-      // show all books
+      // Show all books
       setVisibleCount(books.length);
     } else {
-      // reset back to 2
-      setVisibleCount(2);
+      // Reset back depending on title
+      setVisibleCount(
+        title === "خصوصی تحریریں"
+          ? 15
+          : title === "سیر و تفریح"
+          ? 1
+          : title === "چمکتے تارے"
+          ? 5
+          : title === "گلشن تبسم"
+          ? 3
+          : 2
+      );
     }
   };
 
@@ -139,73 +152,72 @@ export default function KhasoosiTahriren({ books = [], title }) {
     <div className="">
       <div
         className={`
-    md:w-[full] lg:w-86 md:p-3 p-5 w-full h-auto rounded-xl
-    ${title === "خصوصی تحریریں" ? "bg-[#F5F5F5]" : ""}
-    [@media(min-width:1026px)_and_(max-width:1279px)]:w-72
-  `}
-
+          md:w-[full] lg:w-86 md:p-3 p-5 w-full h-auto rounded-xl
+          ${title === "خصوصی تحریریں" ? "bg-[#F5F5F5]" : ""}
+          [@media(min-width:1026px)_and_(max-width:1279px)]:w-72
+        `}
       >
         {/* Section Header */}
         <h2 className="text-center mt-5 text-3xl text-[#5D1F42] mb-6">
           {title}
         </h2>
 
-        <div
-          className="
-    space-y-6 lg:w-76 md:[700px]
+        {/* Books List */}
+      <div
+  className="
+    space-y-5 lg:w-76 md:[700px]
     [@media(min-width:1026px)_and_(max-width:1279px)]:w-64
   "
-        >
-          {books.slice(0, visibleCount).map((post, i) => (
-            <a
-              key={i}
-              href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex bg-white rounded-lg shadow-xl p-2 items-start gap-4 hover:shadow-2xl transition"
-            >
-              {/* Text Content */}
-              <div className="flex-1 text-right">
-                {/* Date & Title Row */}
-                <div className="flex justify-between items-center mb-1">
-                  {/* Date Badge */}
-                  <div className="bg-gradient-to-r from-[#8E2C62] -ml-2 to-[#5D1F42] text-white px-2 py-0.5 rounded-r-[20px] text-[14px]">
-                    {post.created_at}
-                  </div>
+>
+  {books.slice(0, visibleCount).map((post, i) => (
+    <a
+      key={i}
+      href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex bg-white rounded-lg shadow-xl p-2.5 items-start gap-4 hover:shadow-2xl transition"
+    >
+      {/* Text Content */}
+      <div className="flex-1 text-right">
+        {/* Date & Title Row */}
+        <div className="flex justify-between items-center mb-1">
+          {/* Date Badge */}
+          <div className="bg-gradient-to-r from-[#8E2C62] -ml-2 to-[#5D1F42] text-white px-2 py-[3px] rounded-r-[20px] text-[13px]">
+            {post.created_at}
+          </div>
 
-                  {/* Title */}
-                  <h3 className="mt-4 font-medium text-gray-800 text-[16px]">
-                    {post.name}
-                  </h3>
-                </div>
-
-                {/* Description */}
-                <p className="text-gray-600 mt-2 text-sm">{post.description}</p>
-              </div>
-
-              {/* Image */}
-              <img
-                src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
-                alt={post.title}
-                className="w-24 h-24 rounded-[11.07px] object-cover"
-              />
-            </a>
-          ))}
-
+          {/* Title */}
+          <h3 className="mt-3 font-medium text-gray-800 text-[15.5px]">
+            {post.name}
+          </h3>
         </div>
 
-        {/* See More Button */}
-        {/* {visibleCount < books.length && (
-          <div className="text-center mt-4">
-            <button
-              onClick={handleSeeMore}
-              className="px-4 py-2 bg-[#5D1F42] text-white rounded-[30.93px] shadow hover:bg-[#8E2C62] transition"
-            >
-              مزید دیکھیں
-            </button>
-          </div>
-        )} */}
-        {title !== "خصوصی تحریریں" && books.length > 2 && (
+        {/* Description */}
+        <p className="text-gray-600 mt-1.5 text-[13.5px]">{post.description}</p>
+      </div>
+
+      {/* Image */}
+      <img
+        src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
+        alt={post.title}
+        className="w-21 h-21 rounded-[11px] object-cover"
+      />
+    </a>
+  ))}
+</div>
+
+
+        {/* Toggle Button */}
+        {books.length >
+          (title === "خصوصی تحریریں"
+            ? 15
+            : title === "سیر و تفریح"
+            ? 1
+            : title === "چمکتے تارے"
+            ? 5
+            : title === "گلشن تبسم"
+            ? 3
+            : 2) && (
           <div className="text-center mt-4">
             <button
               onClick={handleToggle}

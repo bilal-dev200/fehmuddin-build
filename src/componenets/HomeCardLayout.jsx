@@ -12,20 +12,21 @@ const HomeCardLayout = ({ books = [], title }) => {
                 </h2>
             </div>
 
-
             {/* Cards */}
             <div dir="rtl" className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                {books.map((post, i) => (
-                    <a href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
-                        key={i} className="flex flex-col items-center text-right">
+                {books.slice(0, 15).map((post, i) => (
+                    <a
+                        href={`${BASE_URL}${post.pdfLink}`}
+                        key={i}
+                        className="flex flex-col items-center text-right"
+                    >
                         <div className="w-full p-1 h-[310px] mr-5 rounded-xl shadow-xl flex flex-col">
                             {/* Image */}
-                          <img
-  src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
-  alt={post.title}
-  className="rounded-[10px] w-[220px] h-[180px] object-cover"
-/>
-
+                            <img
+                                src={`${BASE_URL}${post.image}`}
+                                alt={post.title}
+                                className="rounded-[10px] w-[220px] h-[180px] object-cover"
+                            />
 
                             {/* Text Content */}
                             <div className="px-2 py-2 flex-1 flex flex-col">
