@@ -1,7 +1,6 @@
-
 "use client";
 
-import React, { useState, useRef, useMemo } from "react";
+import React, { useState, useRef, useMemo, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import "swiper/css";
@@ -11,29 +10,34 @@ const archivoBlack = Archivo_Black({
   subsets: ["latin"],
   weight: "400",
 });
+
 const CountrySection = ({ sub }) => {
   const swiperRef = useRef(null);
   const [progress, setProgress] = useState(0);
+  const [activeBtn, setActiveBtn] = useState(null);
+  const [windowWidth, setWindowWidth] = useState(
+    typeof window !== "undefined" ? window.innerWidth : 1024
+  );
+
+  // Window resize listener
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   const cards = sub?.books || [];
 
-  // Group cards into chunks of 4 (2 rows × 2 columns)
-  // const groupedCards = [];
-  // for (let i = 0; i < cards.length; i += 8) {
-  //   groupedCards.push(cards.slice(i, i + 8));
-  // }
-  // const groupSize = typeof window !== "undefined" && window.innerWidth < 768 ? 4 : 8;
-  // for (let i = 0; i < cards.length; i += groupSize) {
-  //   groupedCards.push(cards.slice(i, i + groupSize));
-  // }
+  // Group cards based on screen size
   const groupedCards = useMemo(() => {
-    const size =
-      typeof window !== "undefined" && window.innerWidth < 768 ? 4 : 8; // 4 cards for mobile, 8 for desktop
+    const size = windowWidth < 768 ? 4 : 8;
     const groups = [];
     for (let i = 0; i < cards.length; i += size) {
       groups.push(cards.slice(i, i + size));
     }
     return groups;
-  }, [cards]);
+  }, [cards, windowWidth]);
+
   const urduMonths = [
     "جنوری", "فروری", "مارچ", "اپریل",
     "مئی", "جون", "جولائی", "اگست",
@@ -52,45 +56,51 @@ const CountrySection = ({ sub }) => {
   return (
     <div dir="rtl" className="bg-white px-4 mt-5 md:px-6 font-urdu" id="Country">
       {/* Title and Arrows */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="w-full flex justify-center relative">
-          <div className="bg-[#72253e] gap-3 text-white text-2xl md:text-2xl font-bold px-10 py-2 rounded-full w-[200px] text-center">
-            <span className="mx-1">{monthName}</span>
-            <span
-              className={`${!isNaN(Number(year))
-                ? `${archivoBlack.className} text-[24px]`
-                : "text-lg md:text-2xl"
-                }`}
-            >
-              {year}
-            </span>          </div>
-          {/* <div
-  className={`bg-gradient-to-r from-[#72253e] to-[#7a2f5a] text-white font-bold px-10 py-2 rounded-full w-[200px] text-center 
-    ${!isNaN(Number(year)) ? `${archivoBlack.className} text-[48px]` : "text-lg md:text-2xl font-urdu"}`}
->
-  <span className="mx-1">{monthName}</span>
-  <span>{year}</span>
-</div> */}
+      <div className={`flex flex-col md:flex-row items-center justify-center md:justify-center mb-4 gap-3 relative`}>
+        {/* Month & Year */}
+        <div className="bg-[#7a2f5e] border-[#7a2f5a] text-white text-2xl font-bold px-10 py-2 rounded-full text-center z-10">
+          <span className="mx-1">{monthName}</span>
+          <span className={`${archivoBlack.className} text-[24px]`}>{year}</span>
+        </div>
 
+        {/* Navigation Buttons */}
+        <div
+          className={`flex gap-2 ${
+            windowWidth < 768
+              ? "justify-center mt-3 w-full"
+              : "absolute right-0 top-1/2 -translate-y-1/2"
+          }`}
+        >
+          {/* Left Button */}
+          <button
+            onClick={() => {
+              swiperRef.current?.slidePrev();
+              setActiveBtn("left");
+            }}
+            className={`px-4 py-2 rounded-full flex items-center justify-center border transition
+              ${activeBtn === "left"
+                ? "bg-[#7a2f5a] text-white border-[#7a2f5a]"
+                : "border-[#72253e] text-[#72253e] hover:bg-[#7a2f5a] hover:text-white"
+              }`}
+          > <FaArrowRight size={14} />            
+            
+          </button>
 
-          <div
-            dir="ltr"
-            className="absolute -right-4 md:right-0 top-1/2 -translate-y-1/2 flex gap-1"
+          {/* Right Button */}
+          <button
+            onClick={() => {
+              swiperRef.current?.slideNext();
+              setActiveBtn("right");
+            }}
+            className={`px-4 py-2 rounded-full flex items-center justify-center border transition
+              ${activeBtn === "right"
+                ? "bg-[#7a2f5a] text-white border-[#7a2f5a]"
+                : "border-[#72253e] text-[#72253e] hover:bg-[#7a2f5a] hover:text-white"
+              }`}
           >
-            <button
-              onClick={() => swiperRef.current?.slideNext()}
-              className="border border-[#72253e] text-[#72253e] hover:bg-[#7a2f5a] hover:text-white w-8 h-8 rounded-full flex items-center justify-center"
-            >
-              <FaArrowLeft size={14} />
-            </button>
-
-            <button
-              onClick={() => swiperRef.current?.slidePrev()}
-              className="border border-[#72253e] text-[#72253e] hover:bg-[#7a2f5a] hover:text-white w-8 h-8 rounded-full flex items-center justify-center"
-            >
-              <FaArrowRight size={14} />
-            </button>
-          </div>
+          <FaArrowLeft size={14} />
+           
+          </button>
         </div>
       </div>
 
@@ -105,98 +115,63 @@ const CountrySection = ({ sub }) => {
       {/* Swiper Slides */}
       <Swiper
         spaceBetween={15}
-        slidesPerView={2}
+        slidesPerView={1}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
         onSlideChange={(swiper) => {
-          const totalSlides =
-            swiper.slides.length - swiper.params.slidesPerView;
+          const totalSlides = swiper.slides.length - swiper.params.slidesPerView;
           const current = swiper.activeIndex;
           const percent = (current / totalSlides) * 100;
           setProgress(Math.min(percent, 100));
         }}
         breakpoints={{
-          320: { slidesPerView: 1 },   // mobile → 1 slide (andar 2x2 = 4 cards)
-          640: { slidesPerView: 1.1 },
+          320: { slidesPerView: 1 },
           768: { slidesPerView: 1 },
           1024: { slidesPerView: 1 },
-          1280: { slidesPerView: 1 },
         }}
         className="w-full flex flex-col"
       >
         {groupedCards.map((group, index) => (
-          // <SwiperSlide key={index}>
-          //   <div dir="rtl" className="grid grid-cols-2 w-full mdw-[1050px] sm:grid-cols-4 gap-7">
-          //     {group.map((card, i) => (
-          //       <a
-          //         key={i}
-          //         href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
-          //         target="_blank"
-          //         rel="noopener noreferrer"
-          //         className="block"
-          //       >
-          //         <div className="bg-white rounded-xl mt-2 mb-4 shadow hover:shadow-md transition duration-200 flex items-center px-3 py-3 gap-3">
-          //           {/* Image left side */}
-          //           <div className="w-[70px] h-[70px] md:w-[80px] md:h-[80px] flex-shrink-0">
-          //             <img
-          //               src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
-          //               alt={card.name}
-          //               className="w-full h-full object-cover rounded-md"
-          //             />
-          //           </div>
-
-          //           {/* Content right side */}
-          //           <div dir="rtl" className="text-right flex-1">
-          //             <h4 className="font-bold text-[15px] md:text-[16px] mb-1">
-          //               {card.name}
-          //             </h4>
-          //             <p className="text-sm line-clamp-2">{card.description}</p>
-          //           </div>
-          //         </div>
-          //       </a>
-          //     ))}
-          //   </div>
-          // </SwiperSlide>
           <SwiperSlide key={index}>
             <div
               dir="rtl"
               className="grid 
-          grid-cols-2 gap-4       /* default: 2 cols (mobile) */
-          sm:grid-cols-2 sm:gap-5 /* tablet bhi 2 cols */
-          md:grid-cols-4 md:gap-6 /* desktop: 4 cols */
-        "
-            >              {group.map((card, i) => (
-              <a
-                key={i}
-                href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block"
-              >
-                <div className="bg-white rounded-xl mt-2 mb-4 shadow hover:shadow-md transition duration-200 flex items-center px-3 py-3 gap-3">
-                  {/* Image left side */}
-                  <div className="w-[70px] h-[70px] md:w-[80px] md:h-[80px] flex-shrink-0">
-                    <img
-                      src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
-                      alt={card.name}
-                      className="w-full h-full object-cover rounded-md"
-                    />
-                  </div>
+                grid-cols-2 gap-3        /* mobile: 2 cols */
+                sm:grid-cols-2 sm:gap-4  /* tablet: 2 cols */
+                md:grid-cols-4 md:gap-5  /* desktop: 4 cols */
+              "
+            >
+              {group.map((card, i) => (
+                <a
+                  key={i}
+                  href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                >
+                  <div className="bg-white rounded-xl mt-2 mb-4 shadow hover:shadow-md transition duration-200 flex items-center px-2 py-2 md:px-3 md:py-3 gap-2 md:gap-3">
+                    {/* Image */}
+                    <div className="w-[65px] h-[65px] md:w-[80px] md:h-[80px] flex-shrink-0">
+                      <img
+                        src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
+                        alt={card.name}
+                        className="w-full h-full object-cover rounded-md"
+                      />
+                    </div>
 
-                  {/* Content right side */}
-                  <div dir="rtl" className="text-right flex-1">
-                    <h4 className="font-bold text-[15px] md:text-[16px] mb-1">
-                      {card.name}
-                    </h4>
-                    <p className="text-sm line-clamp-2">{card.description}</p>
+                    {/* Text */}
+                    <div dir="rtl" className="text-right flex-1">
+                      <h4 className="font-bold text-[14px] md:text-[16px] mb-1">
+                        {card.name}
+                      </h4>
+                      <p className="text-xs md:text-sm line-clamp-2">{card.description}</p>
+                    </div>
                   </div>
-                </div>
-              </a>
-            ))}
+                </a>
+              ))}
             </div>
           </SwiperSlide>
-
         ))}
       </Swiper>
     </div>
