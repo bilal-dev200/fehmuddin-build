@@ -58,7 +58,7 @@ export default function Home() {
         <Loader />
       ) : (
         <div className="flex flex-col lg:flex-row gap-4">
-          {/* Left Column */}
+          
           <div className="w-full lg:w-2/5 order-2 lg:order-1">
             {layoutMap.left.map((key, index) => {
               const Component = componentMap[key];

@@ -68,8 +68,12 @@ const useCategoryStore = create((set, get) => ({
   },
 
   getCategoryBySlug: (slug) => {
+    console.log('slu',slug)
     const categories = get().categories;
-    return categories.find((cat) => cat.slug === slug);
+    
+    console.log('cate',categories)
+    const category = categories.find((cat) => cat.slug == slug);
+    return category
   },
 }));
 

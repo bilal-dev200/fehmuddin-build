@@ -55,9 +55,12 @@ export default function Health() {
   ))}
 </div>
   <div className="flex justify-center mt-8"> 
-  <button className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] text-white px-8  rounded-[20px] h-[38px] text-[13px] font-semibold  cursor-pointer">
-    مزید دیکھیں
-  </button>
+<button className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] -ml-2 text-white px-8 rounded-[20px] h-[38px] text-[13px] font-semibold cursor-pointer">
+  مزید دیکھیں
+</button>
+
+
+
 </div>
 
 

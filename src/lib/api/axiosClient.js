@@ -7,7 +7,7 @@ const axiosClient = axios.create({
   },
 });
 
-// Request interceptor
+
 axiosClient.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");

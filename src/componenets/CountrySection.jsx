@@ -6,10 +6,10 @@ import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import "swiper/css";
 import { Archivo_Black } from "next/font/google";
 
-const archivoBlack = Archivo_Black({
-  subsets: ["latin"],
-  weight: "400",
-});
+// const archivoBlack = Archivo_Black({
+//   subsets: ["latin"],
+//   weight: "400",
+// });
 
 const CountrySection = ({ sub }) => {
   const swiperRef = useRef(null);
@@ -58,18 +58,25 @@ const CountrySection = ({ sub }) => {
       {/* Title and Arrows */}
       <div className={`flex flex-col md:flex-row items-center justify-center md:justify-center mb-4 gap-3 relative`}>
         {/* Month & Year */}
-        <div className="bg-[#7a2f5e] border-[#7a2f5a] text-white text-2xl font-bold px-10 py-2 rounded-full text-center z-10">
-          <span className="mx-1">{monthName}</span>
-          <span className={`${archivoBlack.className} text-[24px]`}>{year}</span>
+        <div
+          className="bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] 
+  border-[#7a2f5a] text-white text-2xl font-bold 
+  w-[220px] h-[50px] flex items-center justify-center 
+  rounded-full text-center z-10 px-2"
+        >
+          <span className="mx-1 truncate">{monthName}</span>
+          <span className={`text-[24px] ml-1`}>
+            {year}
+          </span>
         </div>
+
 
         {/* Navigation Buttons */}
         <div
-          className={`flex gap-2 ${
-            windowWidth < 768
+          className={`flex gap-2 ${windowWidth < 768
               ? "justify-center mt-3 w-full"
               : "absolute right-0 top-1/2 -translate-y-1/2"
-          }`}
+            }`}
         >
           {/* Left Button */}
           <button
@@ -82,8 +89,8 @@ const CountrySection = ({ sub }) => {
                 ? "bg-[#7a2f5a] text-white border-[#7a2f5a]"
                 : "border-[#72253e] text-[#72253e] hover:bg-[#7a2f5a] hover:text-white"
               }`}
-          > <FaArrowRight size={14} />            
-            
+          > <FaArrowRight size={14} />
+
           </button>
 
           {/* Right Button */}
@@ -98,8 +105,8 @@ const CountrySection = ({ sub }) => {
                 : "border-[#72253e] text-[#72253e] hover:bg-[#7a2f5a] hover:text-white"
               }`}
           >
-          <FaArrowLeft size={14} />
-           
+            <FaArrowLeft size={14} />
+
           </button>
         </div>
       </div>

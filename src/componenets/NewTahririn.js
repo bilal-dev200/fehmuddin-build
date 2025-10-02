@@ -17,23 +17,23 @@ export default function NewTahririn({ books = [], title }) {
           sm:grid-cols-2
           md:grid-cols-3 md:w-full 
           lg:grid-cols-4 lg:w-full lg:gap-x-14 lg:px-0 lg:-ml-10
-          gap-10
+          gap-3
           [@media(min-width:1026px)_and_(max-width:1279px)]:grid-cols-3 
           [@media(min-width:1026px)_and_(max-width:1279px)]:ml-2 
           [@media(min-width:1026px)_and_(max-width:1279px)]:w-full
         "
       >
-        {books.slice(0, 12).map((post, i) => (
+        {books.slice(0, 20).map((post, i) => (
           <div
             key={i}
             className="flex flex-col items-center text-right"
           >
-            <a
-              href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="md:w-[200px] w-full p-1 h-[250px] rounded-xl shadow-xl flex flex-col"
-            >
+    <a
+  href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="md:w-[200px] w-full p-1 h-[250px] rounded-md flex flex-col shadow-[1.32px_1.32px_19.78px_0px_#00000012]"
+>
               {/* Image */}
               <img
                 src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}

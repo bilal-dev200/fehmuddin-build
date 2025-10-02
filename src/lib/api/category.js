@@ -16,9 +16,11 @@ Sociallinks: () => {
 subcribers: (payload = { name: "Guest User", email: "test@example.com" }) => {
   return axiosClient.post(`/subscribers/create`, payload);
 },
-subCategories:()=>{
-    return axiosClient.get(`subcategories/list`)
-},
+// subCategories: (limit) => {
+//   return axiosClient.get(`subcategories/list`, {
+//     params: { limit: limit, }
+//   });
+// },
 Banner:()=>{
     return axiosClient.get(`/gallery/list`)
 },

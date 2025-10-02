@@ -84,7 +84,7 @@ export default function TechPark() {
     //     />
     //   </div>
     // </div>
-    <div className="w-full md:mt-5 mx-auto lg:-mt-4">
+   <div className="w-full md:mt-5 mx-auto lg:-mt-4">
   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full h-full">
     {/* Left column */}
     <div className="w-full flex flex-col gap-3">
@@ -92,7 +92,7 @@ export default function TechPark() {
         <img
           src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${images[0].url}`}
           alt={images[0].title}
-          className="rounded-lg w-full h-[200px] md:h-[200px] object-cover"
+          className="rounded-lg w-full h-[160px] md:h-[160px] object-cover"
         />
       )}
 
@@ -101,14 +101,14 @@ export default function TechPark() {
           <img
             src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${images[1].url}`}
             alt={images[1].title}
-            className="rounded-lg w-full h-[150px] md:h-[188px] object-cover"
+            className="rounded-lg w-full h-[120px] md:h-[130px] object-cover"
           />
         )}
         {images[2] && (
           <img
             src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${images[2].url}`}
             alt={images[2].title}
-            className="rounded-lg w-full h-[150px] md:h-[188px] object-cover"
+            className="rounded-lg w-full h-[120px] md:h-[130px] object-cover"
           />
         )}
       </div>
@@ -120,7 +120,7 @@ export default function TechPark() {
         <img
           src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${images[3].url}`}
           alt={images[3].title}
-          className="rounded-lg w-full h-[400px] md:h-[400px] object-cover"
+          className="rounded-lg w-full h-[280px] md:h-[300px] object-cover"
         />
       )}
     </div>
@@ -128,29 +128,33 @@ export default function TechPark() {
     {/* Right column - Videos */}
     <div className="flex flex-col gap-3">
       {videos.map((video, idx) => (
-        <iframe
-          key={idx}
-          className="rounded-lg w-full h-[250px] md:h-[195px]"
-          src={video.url.replace("youtu.be/", "www.youtube.com/embed/")}
-          title={video.title}
-          frameBorder="0"
-          allowFullScreen
-        ></iframe>
+       <iframe
+  key={idx}
+  className="rounded-lg w-full h-[120px] md:h-[142px]"
+  src={video.url.replace("youtu.be/", "www.youtube.com/embed/")}
+  title={video.title}
+  frameBorder="0"
+  allowFullScreen
+></iframe>
+
+
       ))}
     </div>
   </div>
 
   {/* Bottom Banner */}
-  <div className="w-full mt-4">
-    {images[4] && (
-      <img
-        src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${images[4].url}`}
-        alt={images[4].title}
-        className="w-full h-[120px] md:h-[150px] object-cover rounded-lg"
-      />
-    )}
-  </div>
+ <div className="w-full mt-4">
+  {images[4] && (
+    <img
+      src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${images[4].url}`}
+      alt={images[4].title}
+      className="w-full h-[90px] md:h-[100px] object-fill rounded-lg"
+    />
+  )}
 </div>
+
+</div>
+
 
   );
 }

@@ -175,7 +175,7 @@ export default function KhasoosiTahriren({ books = [], title }) {
       href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.pdfLink}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex bg-white rounded-lg shadow-xl p-2.5 items-start gap-4 hover:shadow-2xl transition"
+      className="flex bg-white rounded-lg shadow-[0.8px_0.8px_10px_0px_#00000012] p-2.5 items-start gap-4 hover:shadow-md transition"
     >
       {/* Text Content */}
       <div className="flex-1 text-right">
@@ -196,37 +196,35 @@ export default function KhasoosiTahriren({ books = [], title }) {
         <p className="text-gray-600 mt-1.5 text-[13.5px]">{post.description}</p>
       </div>
 
-      {/* Image */}
       <img
         src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.image}`}
         alt={post.title}
-        className="w-21 h-21 rounded-[11px] object-cover"
+        className="w-21 h-22 rounded-[11px] object-cover"
       />
     </a>
   ))}
 </div>
 
 
-        {/* Toggle Button */}
-        {books.length >
-          (title === "خصوصی تحریریں"
-            ? 15
-            : title === "سیر و تفریح"
-            ? 1
-            : title === "چمکتے تارے"
-            ? 5
-            : title === "گلشن تبسم"
-            ? 3
-            : 2) && (
-          <div className="text-center mt-4">
-            <button
-              onClick={handleToggle}
-              className="px-4 py-2 bg-[#5D1F42] text-white rounded-[30.93px] shadow hover:bg-[#8E2C62] transition"
-            >
-              {visibleCount < books.length ? "مزید دیکھیں" : "کم دیکھیں"}
-            </button>
-          </div>
-        )}
+       {title !== "خصوصی تحریریں" &&
+ books.length >
+  (title === "سیر و تفریح"
+    ? 1
+    : title === "چمکتے تارے"
+    ? 5
+    : title === "گلشن تبسم"
+    ? 3
+    : 2) && (
+    <div className="text-center mt-4">
+      <button
+        onClick={handleToggle}
+        className="px-4 py-2 bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] text-white rounded-[30.93px] shadow hover:bg-[#8E2C62] transition"
+      >
+        {visibleCount < books.length ? "مزید دیکھیں" : "کم دیکھیں"}
+      </button>
+    </div>
+)}
+
       </div>
     </div>
   );

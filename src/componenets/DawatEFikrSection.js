@@ -13,7 +13,7 @@ const archivoBlack = Archivo_Black({
 const DawatEFikrSwiper = ({ sub }) => {
   const swiperRef = useRef(null);
   const [progress, setProgress] = useState(0);
-  const [activeBtn, setActiveBtn] = useState(null); // track active button
+  const [activeBtn, setActiveBtn] = useState(null);
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== "undefined" ? window.innerWidth : 1024
   );
@@ -34,19 +34,26 @@ const DawatEFikrSwiper = ({ sub }) => {
       <div className="flex flex-col md:flex-row items-center justify-center relative mb-4 gap-3">
         {/* Month/Year */}
         <div
-          className={`bg-gradient-to-r from-[#7a2f5e] to-[#7a2f5e] text-white font-bold px-10 py-2 rounded-full w-[200px] text-center 
-          ${!isNaN(Number(sub.name)) ? `${archivoBlack.className} text-[24px]` : "text-[24px] md:text-2xl font-urdu"}`}
+          className={`bg-gradient-to-r from-[#8E2C62] to-[#5D1F42] 
+    text-white font-bold 
+    w-[220px] h-[50px] flex items-center justify-center 
+    rounded-full text-center px-2
+    ${!isNaN(Number(sub.name))
+              ? `${archivoBlack.className} text-[20px]`
+              : "text-[18px] md:text-[20px] font-urdu"
+            }`}
         >
-          {sub.name}
+          <span className="truncate">{sub.name}</span>
         </div>
+
+
 
         {/* Navigation Buttons */}
         <div
-          className={`flex gap-2 ${
-            windowWidth < 768
-              ? "justify-center mt-3 w-full"
-              : "absolute right-0 top-1/2 -translate-y-1/2"
-          }`}
+          className={`flex gap-2 ${windowWidth < 768
+            ? "justify-center mt-3 w-full"
+            : "absolute right-0 top-1/2 -translate-y-1/2"
+            }`}
         >
           {/* Left Button */}
           <button
@@ -92,25 +99,27 @@ const DawatEFikrSwiper = ({ sub }) => {
       <Swiper
         dir="rtl"
         className="m-auto"
-        spaceBetween={20}
-        slidesPerView={1.5}
+        spaceBetween={10}
+        slidesPerView={1.2}
+        centeredSlides={true}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
         onSlideChange={(swiper) => {
-          const totalSlides = swiper.slides.length - swiper.params.slidesPerView;
+          const totalSlides =
+            swiper.slides.length - swiper.params.slidesPerView;
           const current = swiper.activeIndex;
           const percent = (current / totalSlides) * 100;
           setProgress(Math.min(percent, 100));
         }}
         breakpoints={{
-          640: { slidesPerView: 2.3 },
-          768: { slidesPerView: 3.2 },
-          1024: { slidesPerView: 6 },
+          640: { slidesPerView: 2, centeredSlides: false },
+          768: { slidesPerView: 3, centeredSlides: false },
+          1024: { slidesPerView: 7, centeredSlides: false },
         }}
       >
         {cards.map((card, index) => (
-          <SwiperSlide key={index}>
+          <SwiperSlide key={index} className="flex justify-center">
             <a
               dir="rtl"
               href={`${BASE_URL}${card.pdfLink}`}
@@ -119,18 +128,18 @@ const DawatEFikrSwiper = ({ sub }) => {
             >
               <div
                 dir="rtl"
-                className="bg-white rounded-xl mt-10 mb-20 shadow hover:shadow-md transition duration-300 h-[350px] flex flex-col"
+                className="bg-white rounded-[19.57px] mt-10 mb-20 shadow-[0.8px_0.8px_10px_0px_#00000012] hover:shadow-md transition duration-300 h-[380.93px] flex flex-col w-[160px] mx-auto"
               >
                 <img
                   src={`${BASE_URL}${card.image}`}
                   alt={card.name}
-                  className="w-full h-[220px] object-cover rounded-t-xl"
+                  className="w-full p-2 h-[220px] object-cover rounded-[15.65px]"
                 />
-                <div className="p-3 text-right text-black flex-1 flex flex-col">
-                  <h4 className="font-bold text-[16px] mb-1 line-clamp-1">
+                <div className="p-2 text-right text-black flex-1 flex flex-col">
+                  <h4 className="text-[20.91px] mb-1 line-clamp-1">
                     {card.name}
                   </h4>
-                  <p className="text-sm line-clamp-3">{card.description}</p>
+                  <p className="text-[20.91px] line-clamp-3">{card.description}</p>
                 </div>
               </div>
             </a>
