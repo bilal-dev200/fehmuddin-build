@@ -291,7 +291,7 @@ export default function Footer() {
   return (
     <div>
       <div>
-        <hr className="border-t-12 border-[#9D2D63] p-2" />
+        <hr className="border-t-12 border-[#9D2D63] p-2 mt-0" />
       </div>
 
       <footer

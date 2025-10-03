@@ -51,6 +51,9 @@ const CountrySection = ({ sub }) => {
     return { monthName: urduMonths[monthIndex] || "", year };
   };
 
+  // console.log('sub?.name', sub?.name)
+  console.log('sub?.name - func', formatYearMonth(sub?.name))
+
   const { monthName, year } = formatYearMonth(sub?.name);
 
   return (
@@ -64,18 +67,19 @@ const CountrySection = ({ sub }) => {
   w-[220px] h-[50px] flex items-center justify-center 
   rounded-full text-center z-10 px-2"
         >
-          <span className="mx-1 truncate">{monthName}</span>
+          <span className="mx-1 truncate">{monthName ? monthName : year}</span>
+          {/* <span className="mx-1 truncate">{monthName}</span>
           <span className={`text-[24px] ml-1`}>
             {year}
-          </span>
+          </span> */}
         </div>
 
 
         {/* Navigation Buttons */}
         <div
           className={`flex gap-2 ${windowWidth < 768
-              ? "justify-center mt-3 w-full"
-              : "absolute right-0 top-1/2 -translate-y-1/2"
+            ? "justify-center mt-3 w-full"
+            : "absolute right-0 top-1/2 -translate-y-1/2"
             }`}
         >
           {/* Left Button */}
@@ -90,7 +94,6 @@ const CountrySection = ({ sub }) => {
                 : "border-[#72253e] text-[#72253e] hover:bg-[#7a2f5a] hover:text-white"
               }`}
           > <FaArrowRight size={14} />
-
           </button>
 
           {/* Right Button */}
@@ -141,43 +144,65 @@ const CountrySection = ({ sub }) => {
       >
         {groupedCards.map((group, index) => (
           <SwiperSlide key={index}>
-            <div
-              dir="rtl"
-              className="grid 
-                grid-cols-2 gap-3        /* mobile: 2 cols */
-                sm:grid-cols-2 sm:gap-4  /* tablet: 2 cols */
-                md:grid-cols-4 md:gap-5  /* desktop: 4 cols */
-              "
-            >
-              {group.map((card, i) => (
-                <a
-                  key={i}
-                  href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block"
-                >
-                  <div className="bg-white rounded-xl mt-2 mb-4 shadow hover:shadow-md transition duration-200 flex items-center px-2 py-2 md:px-3 md:py-3 gap-2 md:gap-3">
-                    {/* Image */}
-                    <div className="w-[65px] h-[65px] md:w-[80px] md:h-[80px] flex-shrink-0">
-                      <img
-                        src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
-                        alt={card.name}
-                        className="w-full h-full object-cover rounded-md"
-                      />
-                    </div>
+           <div
+  dir="rtl"
+  className={`grid gap-3
+    ${sub?.name === "بلاگ"
+      ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3"  // BLOG case (3 per row)
+      : "grid-cols-2 sm:grid-cols-2 md:grid-cols-4"  // Default case
+    }
+  `}
+>
+  {group.map((card, i) => (
+    <a
+      key={i}
+      href={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.pdfLink}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block"
+    >
+     <div
+  className={`bg-white rounded-xl mt-2 mb-4 shadow hover:shadow-md transition duration-200 
+    ${sub?.name === "بلاگ"
+      ? "flex flex-row items-center px-3 py-4 gap-3"  // BLOG case → image LEFT, text RIGHT
+      : "flex items-center px-2 py-2 md:px-3 md:py-3 gap-2 md:gap-3" // Default
+    }
+  `}
+>
+  {/* Image */}
+  <div
+    className={`${sub?.name === "بلاگ"
+      ? "w-[120px] h-[120px] md:w-[150px] md:h-[150px]" // Bigger for blog
+      : "w-[65px] h-[65px] md:w-[80px] md:h-[80px] flex-shrink-0"
+    }`}
+  >
+    <img
+      src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${card.image}`}
+      alt={card.name}
+      className="w-full h-full object-cover rounded-md"
+    />
+  </div>
 
-                    {/* Text */}
-                    <div dir="rtl" className="text-right flex-1">
-                      <h4 className="font-bold text-[14px] md:text-[16px] mb-1">
-                        {card.name}
-                      </h4>
-                      <p className="text-xs md:text-sm line-clamp-2">{card.description}</p>
-                    </div>
-                  </div>
-                </a>
-              ))}
-            </div>
+  {/* Text */}
+  <div
+    className={`flex-1 ${sub?.name === "بلاگ" ? "text-right" : "text-right"}`}
+  >
+    <h4
+      className={`font-bold mb-1 
+        ${sub?.name === "بلاگ" ? "text-[16px] md:text-[18px]" : "text-[14px] md:text-[16px]"}
+      `}
+    >
+      {card.name}
+    </h4>
+    <p className="text-xs md:text-sm line-clamp-2">{card.description}</p>
+  </div>
+</div>
+
+
+    </a>
+  ))}
+</div>
+
           </SwiperSlide>
         ))}
       </Swiper>
