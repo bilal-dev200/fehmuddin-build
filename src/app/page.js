@@ -90,7 +90,7 @@ export default function Home() {
                   data.right?.[key] && (
                     <Component
                       key={index}
-                      books={data.right[key]} // 👈 Right = 30
+                      books={data.right[key]} 
                       title={key}
                     />
                   )

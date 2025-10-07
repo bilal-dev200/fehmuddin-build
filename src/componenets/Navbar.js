@@ -183,12 +183,11 @@ export default function PageWithNavbarAndBanner() {
     <div>
       {/* Navbar */}
       <Navbar />
-
       {/* Banner Section */}
       <div className="container mx-auto flex flex-col md:flex-row gap-4 mt-6 md:mt-8 px-4">
         {banners.length > 0 ? (
           <>
-            {/* Left Banner */}
+            
             {banners[1] && (
               <img
                 src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[1]?.url}`}
@@ -197,7 +196,7 @@ export default function PageWithNavbarAndBanner() {
               />
             )}
 
-            {/* Right Banner */}
+            
             {banners[0] && (
               <img
                 src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${banners[0]?.url}`}
@@ -208,7 +207,7 @@ export default function PageWithNavbarAndBanner() {
           </>
         ) : (
           <>
-            {/* Default Images */}
+            
             <img
               src="/Rectangle 205.png"
               alt="Banner 1"

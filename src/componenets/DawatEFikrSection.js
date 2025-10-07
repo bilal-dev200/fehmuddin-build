@@ -139,7 +139,7 @@ const DawatEFikrSwiper = ({ sub }) => {
                   <h4 className="text-[20.91px] mb-1 line-clamp-1">
                     {card.name}
                   </h4>
-                  <p className="text-[20.91px] line-clamp-3">{card.description}</p>
+                  <p className="text-[20.91px] line-clamp-3 ">{card.description}</p>
                 </div>
               </div>
             </a>
